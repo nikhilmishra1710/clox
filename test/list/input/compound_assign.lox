@@ -1,0 +1,36 @@
+var a = [10, 20, 30, 40, 50];
+
+// +=
+a[0] += 5;
+print a[0]; // expect: 15
+
+// -=
+a[1] -= 8;
+print a[1]; // expect: 12
+
+// *=
+a[2] *= 2;
+print a[2]; // expect: 60
+
+// /=
+a[3] /= 4;
+print a[3]; // expect: 10
+
+// ++ (postfix)
+var val = a[4]++;
+print val;     // expect: 50 (old value)
+print a[4];    // expect: 51
+
+// -- (postfix)
+var val3 = a[4]--;
+print val3;    // expect: 51
+print a[4];    // expect: 50
+
+// Compound with negative index
+a[-1] += 100;
+print a[-1]; // expect: 150
+
+// Compound assignment returns new value
+var result = (a[0] *= 2);
+print result; // expect: 30
+print a[0];   // expect: 30

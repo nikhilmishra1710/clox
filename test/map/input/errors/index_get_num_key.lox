@@ -1,0 +1,4 @@
+var m = {"a": 10};
+var numKey = 123;
+m[numKey]; // expect runtime error: Map key must be a string.
+print "after error";

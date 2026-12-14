@@ -1,0 +1,29 @@
+var a = [10, 20, 30, 40, 50];
+
+// Basic positive indexing
+print a[0];  // expect: 10
+print a[1];  // expect: 20
+print a[4];  // expect: 50
+
+// Negative indexing (from end)
+print a[-1]; // expect: 50
+print a[-2]; // expect: 40
+print a[-5]; // expect: 10
+
+// Expression as index
+var i = 2;
+print a[i];  // expect: 30
+print a[i + 1]; // expect: 40
+
+// Out of bounds - positive (expect runtime error)
+var oob1 = a[5];
+print oob1; // expect runtime error: List index out of bounds.
+
+// Out of bounds - negative (expect runtime error)
+var oob2 = a[-6];
+print oob2; // expect runtime error: List index out of bounds.
+
+// Index on non-list (should error)
+var notList = "string";
+var oob3 = notList[0];
+print oob3; // expect runtime error: Can only index into lists and maps.

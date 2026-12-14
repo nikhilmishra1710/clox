@@ -1,0 +1,54 @@
+// break in switch inside loop
+for (var i = 0; i < 5; i = i + 1) {
+    switch (i) {
+        case 0:
+            print "zero";
+            break;
+        case 2:
+            print "two";
+            break;
+        case 4:
+            print "four - breaking loop";
+            break; // This breaks the switch, not the loop
+    }
+    if (i == 4) break; // Need explicit break for loop
+}
+// expect: zero
+// expect: two
+// expect: four - breaking loop
+
+// continue in switch inside loop
+for (var i = 0; i < 5; i = i + 1) {
+    switch (i) {
+        case 1:
+        case 3:
+            print "odd: ${i}";
+            continue; // This continues the loop, not the switch
+    }
+    print "even: ${i}";
+}
+// expect: even: 0
+// expect: odd: 1
+// expect: even: 2
+// expect: odd: 3
+// expect: even: 4
+
+// break in nested switch
+var x = 1;
+switch (x) {
+    case 1:
+        switch (x) {
+            case 1:
+                print "inner 1";
+                break; // breaks inner switch
+            case 2:
+                print "inner 2";
+        }
+        print "after inner";
+        break;
+}
+// expect: inner 1
+// expect: after inner
+
+// break with label-like behavior (if supported)
+// Not testing labeled break unless implemented

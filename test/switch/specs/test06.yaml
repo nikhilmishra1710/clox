@@ -1,0 +1,18 @@
+id: SWITCH-006
+
+name: switch nested
+input:
+  type: file
+  file: nested.lox
+
+expected_stdout:
+  type: file
+  file: test6.out.expected
+
+expected_stderr:
+  type: file
+  file: test6.err.expected
+
+expected_ec: 65
+
+timeout: 10

@@ -1,4 +1,5 @@
 #include "include/scanner.h"
+#include "include/common.h"
 #include <string.h>
 
 Scanner scanner;

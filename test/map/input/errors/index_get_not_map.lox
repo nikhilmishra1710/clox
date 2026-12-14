@@ -1,0 +1,3 @@
+var notMap = "string";
+notMap["key"]; // expect runtime error: Can only index into lists and maps.
+print "after error";

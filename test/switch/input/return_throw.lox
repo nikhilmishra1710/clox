@@ -1,0 +1,86 @@
+// return in switch
+fun testReturn(x) {
+    switch (x) {
+        case 1:
+            return "one";
+        case 2:
+            return "two";
+        default:
+            return "other";
+    }
+}
+print testReturn(1); // expect: one
+print testReturn(2); // expect: two
+print testReturn(3); // expect: other
+
+// throw in switch
+fun testThrow(x) {
+    switch (x) {
+        case 1:
+            throw "error 1";
+        case 2:
+            throw "error 2";
+        default:
+            return "ok";
+    }
+}
+try {
+    testThrow(1);
+} catch (e) {
+    print "caught: ${e}"; // expect: caught: error 1
+}
+try {
+    testThrow(2);
+} catch (e) {
+    print "caught: ${e}"; // expect: caught: error 2
+}
+print testThrow(3); // expect: ok
+
+// return in try inside switch
+fun testTryInSwitch(x) {
+    switch (x) {
+        case 1:
+            try {
+                return "try return";
+            } catch (e) {
+                return "catch";
+            }
+        case 2:
+            try {
+                throw "err";
+            } catch (e) {
+                return "caught in switch";
+            }
+    }
+}
+print testTryInSwitch(1); // expect: try return
+print testTryInSwitch(2); // expect: caught in switch
+
+// break/continue in try inside switch inside loop
+for (var i = 0; i < 3; i = i + 1) {
+    switch (i) {
+        case 0:
+            try {
+                print "i=0 try";
+            } catch (e) {
+                print "i=0 catch";
+            }
+            break;
+        case 1:
+            try {
+                print "i=1 try";
+            } catch (e) {
+                print "i=1 catch";
+            }
+            continue;
+        case 2:
+            try {
+                throw "err";
+            } catch (e) {
+                print "i=2 catch";
+            }
+    }
+}
+// expect: i=0 try
+// expect: i=1 try
+// expect: i=2 catch

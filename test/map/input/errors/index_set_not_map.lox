@@ -1,0 +1,3 @@
+var notMap = "string";
+notMap["key"] = "value"; // expect runtime error: Can only subscript assign into lists and maps.
+print "after error";

@@ -1,0 +1,18 @@
+id: LIST-006
+
+name: list len
+input:
+  type: file
+  file: len.lox
+
+expected_stdout:
+  type: file
+  file: len.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

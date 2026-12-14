@@ -1,0 +1,18 @@
+var m = {"a": 1, "b": 2, "c": 3};
+
+// Get keys
+var ks = m.keys();
+print ks.len(); // expect: 3
+
+// Keys after modifications
+var m2 = {"x": 1};
+var ks2 = m2.keys();
+print ks2.len(); // expect: 1
+
+m2["y"] = 2;
+var ks3 = m2.keys();
+print ks3.len(); // expect: 2
+
+m2.remove("x");
+var ks4 = m2.keys();
+print ks4.len(); // expect: 1

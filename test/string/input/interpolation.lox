@@ -1,0 +1,39 @@
+var x = 42;
+var name = "Alice";
+
+// Basic interpolation
+print "x = ${x}"; // expect: x = 42
+
+// Expression interpolation
+print "1 + 2 = ${1 + 2}"; // expect: 1 + 2 = 3
+
+// Function call interpolation
+fun greet() { return "Hello"; }
+print "${greet()}, ${name}!"; // expect: Hello, Alice!
+
+// Multiple interpolations
+print "x=${x}, y=${x*2}, z=${x/2}"; // expect: x=42, y=84, z=21.0
+
+// Escaped interpolation (literal ${})
+print "Price: \${100}"; // expect: Price: ${100}
+
+// Interpolation with string methods
+var s = "hello";
+print "Upper: ${s.length()}"; // expect: Upper: 5
+
+// Interpolation in multiline (if multiline strings supported)
+var multiline = "line1\nline2";
+print "ML:\n${multiline}";
+// expect: ML:
+// expect: line1
+// expect: line2
+
+// Interpolation with nil/false
+var n = nil;
+var f = false;
+print "nil: ${n}, false: ${f}"; // expect: nil: nil, false: false
+
+// Interpolation with list/map
+var list = [1, 2, 3];
+var map = {"key": "value"};
+print "list: ${list}, map: ${map}"; // expect: list: [1, 2, 3], map: {"key": value}

@@ -1,0 +1,26 @@
+// Empty list
+var empty = [];
+print empty; // expect: []
+
+// Single element
+var single = [42];
+print single; // expect: [42]
+
+// Multiple elements
+var multi = [1, 2, 3];
+print multi; // expect: [1, 2, 3]
+
+// Mixed types
+var mixed = [1, "hello", true, nil, 3.14];
+print mixed; // expect: [1, hello, true, nil, 3.14]
+
+// Nested lists
+var nested = [[1, 2], [3, 4], [5]];
+print nested; // expect: [[1, 2], [3, 4], [5]]
+
+// Deeply nested
+var deep = [[[1]]];
+print deep; // expect: [[[1]]]
+
+// List in expression - if list concatenation is supported
+// print [10, 20] + [30, 40]; // expect: [10, 20, 30, 40]

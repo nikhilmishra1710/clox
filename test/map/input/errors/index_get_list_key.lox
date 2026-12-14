@@ -1,0 +1,4 @@
+var m = {"a": 10};
+var listKey = [1, 2];
+m[listKey]; // expect runtime error: Map key must be a string.
+print "after error";

@@ -1,0 +1,19 @@
+var m = {"a": 1, "b": 2};
+
+// Update existing key
+m["a"] = 10;
+print m["a"]; // expect: 10
+
+// Add new key
+m["c"] = 30;
+print m["c"]; // expect: 30
+
+// Variable as key
+var key = "newKey";
+m[key] = "value";
+print m["newKey"]; // expect: value
+
+// Assignment returns the assigned value
+var result = (m["x"] = 99);
+print result; // expect: 99
+print m["x"]; // expect: 99

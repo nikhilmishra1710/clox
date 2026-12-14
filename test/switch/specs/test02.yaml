@@ -1,0 +1,18 @@
+id: SWITCH-002
+
+name: switch break_continue
+input:
+  type: file
+  file: break_continue.lox
+
+expected_stdout:
+  type: file
+  file: test2.out.expected
+
+expected_stderr:
+  type: file
+  file: test2.err.expected
+
+expected_ec: 65
+
+timeout: 10

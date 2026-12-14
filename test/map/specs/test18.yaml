@@ -1,0 +1,18 @@
+id: MAP-018
+
+name: map keys invalid args error
+input:
+  type: file
+  file: errors/keys_invalid_args.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: errors/keys_invalid_args.err.expected
+
+expected_ec: 70
+
+timeout: 10

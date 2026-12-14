@@ -1,0 +1,47 @@
+var m = {"a": 10, "b": 20, "c": 30};
+
+// Traditional iteration with index over keys (natural order)
+var keys = m.keys();
+for (var i = 0; i < keys.len(); i = i + 1) {
+    var k = keys[i];
+    print k;
+    print m[k];
+}
+// expect: a
+// expect: 10
+// expect: b
+// expect: 20
+// expect: c
+// expect: 30 (order may vary)
+
+// Iteration with mutation
+var m2 = {"x": 1};
+var m2keys = m2.keys();
+for (var i = 0; i < m2keys.len(); i = i + 1) {
+    var key = m2keys[i];
+    if (key == "x") {
+        m2["y"] = 2; // add during iteration
+    }
+    print key;
+    print m2[key];
+}
+// expect: x
+// expect: 1
+
+// Nested maps
+var nested = {"outer": {"inner": 42}};
+var nkeys = nested.keys();
+for (var i = 0; i < nkeys.len(); i = i + 1) {
+    var k = nkeys[i];
+    if (k == "outer") {
+        var inner = nested[k];
+        var ikeys = inner.keys();
+        for (var j = 0; j < ikeys.len(); j = j + 1) {
+            var ik = ikeys[j];
+            print ik;
+            print inner[ik];
+        }
+    }
+}
+// expect: inner
+// expect: 42

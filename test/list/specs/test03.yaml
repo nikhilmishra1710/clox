@@ -1,0 +1,18 @@
+id: LIST-003
+
+name: list index set
+input:
+  type: file
+  file: index_set.lox
+
+expected_stdout:
+  type: file
+  file: index_set.out.expected
+
+expected_stderr:
+  type: file
+  file: index_set.err.expected
+
+expected_ec: 70
+
+timeout: 10

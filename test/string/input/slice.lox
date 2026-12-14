@@ -1,0 +1,35 @@
+var s = "hello world";
+
+// Basic slicing [start:end]
+print s[0:5];  // expect: hello
+print s[6:11]; // expect: world
+
+// Slice from start [:end]
+print s[:5]; // expect: hello
+
+// Slice to end [start:]
+print s[6:]; // expect: world
+
+// Full slice [:]
+print s[:]; // expect: hello world
+
+// Out of bounds clamping
+print s[3:20]; // expect: lo world
+
+// Empty slices
+print s[3:3]; // expect: (empty)
+print s[5:3]; // expect: (empty)
+
+// Slice returns new string
+var sub = s[0:5];
+print sub; // expect: hello
+
+// Unicode slicing
+var u = "A~¶Þॐஃ";
+print u[0:3]; // expect: A~¶
+print u[3:];  // expect: Þॐஃ
+
+// Variables as bounds
+var start = 0;
+var end = 5;
+print s[start:end]; // expect: hello

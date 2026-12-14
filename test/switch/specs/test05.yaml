@@ -1,0 +1,18 @@
+id: SWITCH-005
+
+name: switch fallthrough
+input:
+  type: file
+  file: fallthrough.lox
+
+expected_stdout:
+  type: file
+  file: test5.out.expected
+
+expected_stderr:
+  type: file
+  file: test5.err.expected
+
+expected_ec: 65
+
+timeout: 10

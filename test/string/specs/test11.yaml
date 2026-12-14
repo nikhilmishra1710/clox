@@ -1,0 +1,18 @@
+id: STRING-011
+
+name: string edge cases
+input:
+  type: file
+  file: edge_cases.lox
+
+expected_stdout:
+  type: file
+  file: edge_cases.out.expected
+
+expected_stderr:
+  type: file
+  file: edge_cases.err.expected
+
+expected_ec: 0
+
+timeout: 10

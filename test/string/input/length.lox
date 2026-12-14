@@ -1,0 +1,19 @@
+// String length
+print "hello".length(); // expect: 5
+print "hello".len();    // expect: 5
+
+// Empty string
+print "".length(); // expect: 0
+print "".len();    // expect: 0
+
+// Unicode string
+print "🎉".length(); // expect: 1 (or 4 bytes depending on implementation)
+print "A~¶Þॐஃ".length(); // expect: 6
+
+// Whitespace
+print "   ".length(); // expect: 3
+print "\n\t".length(); // expect: 2 (escaped chars count as 1 each)
+
+// Length after concatenation
+var s = "a" + "b" + "c";
+print s.length(); // expect: 3

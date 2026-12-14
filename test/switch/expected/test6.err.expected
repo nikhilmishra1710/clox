@@ -1,0 +1,10 @@
+[line 7] Error at switch: Expected 'case'.
+[line 17] Error at break: Can't use 'break' outside of a loop.
+[line 18] Error at case: Expect expression.
+[line 20] Error at break: Can't use 'break' outside of a loop.
+[line 21] Error at }: Expect expression.
+[line 33] Error at break: Expected 'case'.
+[line 49] Error at var: Expected 'case'.
+[line 60] Error at break: Can't use 'break' outside of a loop.
+[line 61] Error at }: Expect expression.
+[line 67] Error at ,: Expect ';' after variable declaration.

@@ -1,0 +1,36 @@
+// Map equality (by reference, not value)
+var a = {"a": 1, "b": 2};
+var b = {"a": 1, "b": 2};
+var c = {"a": 1};
+print a == b; // expect: false
+print a == c; // expect: false
+print a != c; // expect: true
+
+// Order independence for equality (not applicable for reference equality)
+var d = {"b": 2, "a": 1};
+print a == d; // expect: false
+
+// Map in string interpolation
+var map = {"key": "value"};
+print "Map: ${map}"; // expect: Map: <object>
+
+// Deep nesting
+var deep = {"a": {"b": {"c": {"d": 5}}}};
+print deep["a"]["b"]["c"]["d"]; // expect: 5
+
+// Large map - use numeric keys as strings manually
+var large = {"temp": 0};
+large["key0"] = 0;
+large["key1"] = 1;
+large["key2"] = 2;
+large["key50"] = 50;
+large["key99"] = 99;
+print large.len(); // expect: 6 (temp + 5 keys)
+print large["key50"]; // expect: 50
+print large.has("key99"); // expect: true
+print large.has("key100"); // expect: false
+
+// Map of functions
+var funcs = {"add": fun(a, b) { return a + b; }, "mul": fun(a, b) { return a * b; }};
+print funcs["add"](2, 3); // expect: 5
+print funcs["mul"](2, 3); // expect: 6

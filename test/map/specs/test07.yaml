@@ -1,0 +1,18 @@
+id: MAP-007
+
+name: map keys
+input:
+  type: file
+  file: keys.lox
+
+expected_stdout:
+  type: file
+  file: keys.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

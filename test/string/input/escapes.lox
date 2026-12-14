@@ -1,0 +1,37 @@
+// Newline
+print "line1\nline2"; 
+// expect: line1
+// expect: line2
+
+// Tab
+print "col1\tcol2\tcol3";
+// expect: col1	col2	col3
+
+// Backslash
+print "C:\\Users\\name";
+// expect: C:\Users\name
+
+// Carriage return
+print "before\rafter";
+// expect: after (or "after" on new line depending on terminal)
+
+// Backspace
+print "abc\bd"; 
+// expect: abd (or "abd" depending on terminal)
+
+// Form feed
+print "page1\fpage2";
+// expect: page1
+// expect: page2 (or form feed behavior)
+
+// Mixed escapes
+print "Line1\n\tIndented\nLine3";
+// expect: Line1
+// expect: 	Indented
+// expect: Line3
+
+// Escape in interpolation (if supported)
+var name = "world";
+print "Hello ${name}\nGoodbye";
+// expect: Hello world
+// expect: Goodbye

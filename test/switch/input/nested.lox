@@ -1,0 +1,78 @@
+// Switch inside switch
+var outer = 1;
+var inner = 2;
+switch (outer) {
+    case 1:
+        print "outer 1";
+        switch (inner) {
+            case 1:
+                print "inner 1";
+                break;
+            case 2:
+                print "inner 2";
+                break;
+            default:
+                print "inner default";
+        }
+        break;
+    case 2:
+        print "outer 2";
+        break;
+}
+// expect: outer 1
+// expect: inner 2
+
+// Switch inside loop inside switch
+var a = 1;
+switch (a) {
+    case 1:
+        for (var i = 0; i < 3; i = i + 1) {
+            switch (i) {
+                case 0:
+                    print "i=0";
+                    break;
+                case 1:
+                    print "i=1";
+                    break;
+                case 2:
+                    print "i=2";
+                    break;
+            }
+        }
+        break;
+}
+// expect: i=0
+// expect: i=1
+// expect: i=2
+
+// Nested switches with fallthrough
+var x = 1;
+var y = 1;
+switch (x) {
+    case 1:
+        print "X1";
+        switch (y) {
+            case 1:
+                print "Y1";
+            case 2:
+                print "Y2";
+        }
+        break;
+}
+// expect: X1
+// expect: Y1
+// expect: Y2
+
+// Deep nesting
+var l1 = 1, l2 = 1, l3 = 1;
+switch (l1) {
+    case 1:
+        switch (l2) {
+            case 1:
+                switch (l3) {
+                    case 1:
+                        print "deep";
+                }
+        }
+}
+// expect: deep

@@ -1,0 +1,18 @@
+id: LIST-002
+
+name: list index get
+input:
+  type: file
+  file: index_get.lox
+
+expected_stdout:
+  type: file
+  file: index_get.out.expected
+
+expected_stderr:
+  type: file
+  file: index_get.err.expected
+
+expected_ec: 70
+
+timeout: 10

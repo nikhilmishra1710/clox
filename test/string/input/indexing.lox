@@ -1,0 +1,23 @@
+var s = "hello";
+
+// Positive indexing
+print s[0]; // expect: h
+print s[1]; // expect: e
+print s[4]; // expect: o
+
+// Negative indexing
+print s[-1]; // expect: o
+print s[-2]; // expect: l
+print s[-5]; // expect: h
+
+// Index returns single-character string
+var ch = s[0];
+print ch.length(); // expect: 1
+print ch == "h";   // expect: true
+
+// Unicode indexing
+var u = "A~¶Þॐஃ";
+print u[0]; // expect: A
+print u[1]; // expect: ~
+print u[2]; // expect: ¶
+print u[-1]; // expect: ௃

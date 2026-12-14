@@ -1,0 +1,13 @@
+var m = {"a": 10, "b": 20, "c": 30};
+
+// Basic string key access
+print m["a"]; // expect: 10
+print m["b"]; // expect: 20
+print m["c"]; // expect: 30
+
+// Missing key returns nil
+print m["missing"]; // expect: nil
+
+// Variable as key
+var key = "b";
+print m[key]; // expect: 20

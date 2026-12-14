@@ -1,0 +1,18 @@
+id: SWITCH-004
+
+name: switch edge_cases
+input:
+  type: file
+  file: edge_cases.lox
+
+expected_stdout:
+  type: file
+  file: test4.out.expected
+
+expected_stderr:
+  type: file
+  file: test4.err.expected
+
+expected_ec: 65
+
+timeout: 10

@@ -1,0 +1,18 @@
+id: MAP-002
+
+name: map index get
+input:
+  type: file
+  file: index_get.lox
+
+expected_stdout:
+  type: file
+  file: index_get.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

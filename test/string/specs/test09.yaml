@@ -1,0 +1,18 @@
+id: STRING-009
+
+name: string interpolation
+input:
+  type: file
+  file: interpolation.lox
+
+expected_stdout:
+  type: file
+  file: interpolation.out.expected
+
+expected_stderr:
+  type: file
+  file: interpolation.err.expected
+
+expected_ec: 0
+
+timeout: 10

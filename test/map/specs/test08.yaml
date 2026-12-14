@@ -1,0 +1,18 @@
+id: MAP-008
+
+name: map compound assignment
+input:
+  type: file
+  file: compound_assign.lox
+
+expected_stdout:
+  type: file
+  file: compound_assign.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

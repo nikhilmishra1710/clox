@@ -1,0 +1,18 @@
+id: MAP-015
+
+name: map index set not map error
+input:
+  type: file
+  file: errors/index_set_not_map.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: errors/index_set_not_map.err.expected
+
+expected_ec: 70
+
+timeout: 10

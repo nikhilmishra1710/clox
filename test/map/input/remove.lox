@@ -1,0 +1,17 @@
+var m = {"a": 1, "b": 2, "c": 3};
+
+// Remove existing key - returns true
+var result = m.remove("b");
+print result; // expect: true
+print m.has("a"); // expect: true
+print m.has("c"); // expect: true
+print m.has("b"); // expect: false
+
+// Remove missing key - returns false
+var result2 = m.remove("missing");
+print result2; // expect: false
+
+// Remove all keys
+m.remove("a");
+m.remove("c");
+print m.len(); // expect: 0

@@ -1,0 +1,27 @@
+var a = [1, 2, 3];
+
+// Pop returns last element
+var popped = a.pop();
+print popped; // expect: 3
+print a;      // expect: [1, 2]
+
+// Pop again
+popped = a.pop();
+print popped; // expect: 2
+print a;      // expect: [1]
+
+// Pop last element
+popped = a.pop();
+print popped; // expect: 1
+print a;      // expect: []
+
+// Pop on empty list - should error
+var empty = [];
+var err = empty.pop(); // expect runtime error: List index out of bounds. (or similar)
+print err;
+
+// Pop returns the element, not the list
+var b = [10, 20];
+var c = b.pop();
+print c; // expect: 20 (not the list)
+print b; // expect: [10]

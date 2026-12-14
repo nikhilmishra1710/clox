@@ -1,0 +1,25 @@
+// Single entry
+var single = {"a": 1};
+print single["a"]; // expect: 1
+
+// Multiple entries
+var multi = {"a": 1, "b": 2, "c": 3};
+print multi["a"]; // expect: 1
+print multi["b"]; // expect: 2
+print multi["c"]; // expect: 3
+
+// Mixed value types
+var mixed = {"num": 42, "str": "hello", "bool": true, "nil": nil, "list": [1,2,3]};
+print mixed["num"]; // expect: 42
+print mixed["str"]; // expect: hello
+print mixed["bool"]; // expect: true
+print mixed["nil"]; // expect: nil
+print mixed["list"].len(); // expect: 3
+
+// Nested maps
+var nested = {"outer": {"inner": "value"}};
+print nested["outer"]["inner"]; // expect: value
+
+// Map with trailing comma
+var trailing = {"a": 1, };
+print trailing["a"]; // expect: 1

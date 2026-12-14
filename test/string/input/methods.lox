@@ -1,0 +1,19 @@
+var s = "hello world";
+
+// length() method
+print s.length(); // expect: 11
+print s.len();    // expect: 11 (alias)
+
+// slice() method
+print s.slice(0, 5);  // expect: hello
+print s.slice(6, 11); // expect: world
+
+// find() method
+print s.find("world"); // expect: 6
+print s.find("hello"); // expect: 0
+print s.find("xyz");   // expect: -1
+print s.find("o");     // expect: 4 (first occurrence)
+print s.find("l");     // expect: 2 (first occurrence)
+
+// Chaining
+print s.slice(0, 5).length(); // expect: 5

@@ -1,0 +1,63 @@
+var a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+// Basic slicing [start:end]
+var s1 = a[2:5];
+print s1; // expect: [2, 3, 4]
+
+// Slice from start [:end]
+var s2 = a[:4];
+print s2; // expect: [0, 1, 2, 3]
+
+// Slice to end [start:]
+var s3 = a[6:];
+print s3; // expect: [6, 7, 8, 9]
+
+// Full slice [:]
+var s4 = a[:];
+print s4; // expect: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+// Negative indices
+var s5 = a[-3:-1];
+print s5; // expect: [7, 8]
+
+// Negative start
+var s6 = a[-4:];
+print s6; // expect: [6, 7, 8, 9]
+
+// Negative end
+var s7 = a[:-3];
+print s7; // expect: [0, 1, 2, 3, 4, 5, 6]
+
+// Out of bounds clamping (should not error, just clamp)
+var s8 = a[5:20];
+print s8; // expect: [5, 6, 7, 8, 9]
+
+var s9 = a[-20:3];
+print s9; // expect: [0, 1, 2]
+
+var s10 = a[-20:20];
+print s10; // expect: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+// Empty slices
+var s11 = a[3:3];
+print s11; // expect: []
+
+var s12 = a[5:3];
+print s12; // expect: []
+
+// Slice returns new list (doesn't modify original)
+var s13 = a[1:3];
+s13[0] = 999;
+print a[1];  // expect: 1 (original unchanged)
+print s13[0]; // expect: 999
+
+// Slice on empty list
+var empty = [];
+var s14 = empty[0:2];
+print s14; // expect: []
+
+// Slice with variables
+var start = 2;
+var end = 5;
+var s15 = a[start:end];
+print s15; // expect: [2, 3, 4]

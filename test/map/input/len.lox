@@ -1,0 +1,32 @@
+// Empty map not supported
+// var empty = {};
+// print empty.len(); // expect: 0
+
+// Single entry
+var single = {"a": 1};
+print single.len(); // expect: 1
+
+// Multiple entries
+var multi = {"a": 1, "b": 2, "c": 3, "d": 4};
+print multi.len(); // expect: 4
+
+// Len after adding
+var m = {"temp": 0};
+m["x"] = 1;
+print m.len(); // expect: 2 (temp and x)
+m["y"] = 2;
+print m.len(); // expect: 3
+
+// Len after removing
+var n = {"a": 1, "b": 2, "c": 3};
+print n.len(); // expect: 3
+n.remove("b");
+print n.len(); // expect: 2
+n.remove("a");
+n.remove("c");
+print n.len(); // expect: 0
+
+// Overwriting doesn't change len
+var o = {"a": 1};
+o["a"] = 100;
+print o.len(); // expect: 1

@@ -1,0 +1,18 @@
+id: STRING-007
+
+name: string slice
+input:
+  type: file
+  file: slice.lox
+
+expected_stdout:
+  type: file
+  file: slice.out.expected
+
+expected_stderr:
+  type: file
+  file: slice.err.expected
+
+expected_ec: 0
+
+timeout: 10

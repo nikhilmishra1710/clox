@@ -1,0 +1,18 @@
+id: LIST-010
+
+name: list edge cases
+input:
+  type: file
+  file: edge_cases.lox
+
+expected_stdout:
+  type: file
+  file: edge_cases.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

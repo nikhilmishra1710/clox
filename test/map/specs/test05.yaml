@@ -1,0 +1,18 @@
+id: MAP-005
+
+name: map remove
+input:
+  type: file
+  file: remove.lox
+
+expected_stdout:
+  type: file
+  file: remove.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

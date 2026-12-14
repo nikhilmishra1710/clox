@@ -1,0 +1,18 @@
+id: MAP-014
+
+name: map index set num key error
+input:
+  type: file
+  file: errors/index_set_num_key.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: errors/index_set_num_key.err.expected
+
+expected_ec: 70
+
+timeout: 10

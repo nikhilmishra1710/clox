@@ -1,0 +1,18 @@
+id: SWITCH-001
+
+name: switch basic
+input:
+  type: file
+  file: basic.lox
+
+expected_stdout:
+  type: file
+  file: test1.out.expected
+
+expected_stderr:
+  type: file
+  file: test1.err.expected
+
+expected_ec: 65
+
+timeout: 10

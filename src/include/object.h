@@ -2,7 +2,6 @@
 #define CLOX_OBJECT_H
 
 #include "chunk.h"
-#include "common.h"
 #include "table.h"
 #include "value.h"
 

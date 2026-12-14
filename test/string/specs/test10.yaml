@@ -1,0 +1,18 @@
+id: STRING-010
+
+name: string methods
+input:
+  type: file
+  file: methods.lox
+
+expected_stdout:
+  type: file
+  file: methods.out.expected
+
+expected_stderr:
+  type: file
+  file: methods.err.expected
+
+expected_ec: 0
+
+timeout: 10

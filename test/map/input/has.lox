@@ -1,0 +1,13 @@
+var m = {"a": 1, "b": 2, "c": 3};
+
+// Existing keys
+print m.has("a"); // expect: true
+print m.has("b"); // expect: true
+print m.has("c"); // expect: true
+
+// Missing keys
+print m.has("missing"); // expect: false
+print m.has("");        // expect: false
+
+// Case sensitivity
+print m.has("A"); // expect: false

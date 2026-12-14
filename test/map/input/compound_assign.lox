@@ -1,0 +1,32 @@
+var m = {"a": 10, "b": 20, "c": 30};
+
+// +=
+m["a"] += 5;
+print m["a"]; // expect: 15
+
+// -=
+m["b"] -= 8;
+print m["b"]; // expect: 12
+
+// *=
+m["c"] *= 2;
+print m["c"]; // expect: 60
+
+// /=
+m["c"] /= 3;
+print m["c"]; // expect: 20
+
+// ++ (postfix)
+var val = m["c"]++;
+print val;     // expect: 20
+print m["c"];  // expect: 21
+
+// -- (postfix)
+var val3 = m["c"]--;
+print val3;    // expect: 21
+print m["c"];  // expect: 20
+
+// Compound assignment returns new value
+var result = (m["a"] *= 2);
+print result; // expect: 30
+print m["a"]; // expect: 30

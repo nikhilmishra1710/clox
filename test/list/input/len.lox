@@ -1,0 +1,32 @@
+// Empty list
+var empty = [];
+print empty.len(); // expect: 0
+
+// Single element
+var single = [1];
+print single.len(); // expect: 1
+
+// Multiple elements
+var multi = [1, 2, 3, 4, 5];
+print multi.len(); // expect: 5
+
+// Len after push
+var a = [];
+print a.len(); // expect: 0
+a.push(1);
+print a.len(); // expect: 1
+a.push(2);
+a.push(3);
+print a.len(); // expect: 3
+
+// Len after pop
+var b = [1, 2, 3];
+print b.len(); // expect: 3
+b.pop();
+print b.len(); // expect: 2
+b.pop();
+b.pop();
+print b.len(); // expect: 0
+
+// Len alias (if implemented) - commented out since length() not implemented
+// print multi.length(); // expect: 5 (if length() is alias for len())

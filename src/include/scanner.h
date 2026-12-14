@@ -1,8 +1,6 @@
 #ifndef CLOX_SCANNER_H
 #define CLOX_SCANNER_H
 
-#include "common.h"
-
 typedef struct {
     const char* start;
     const char* current;

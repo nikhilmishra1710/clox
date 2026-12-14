@@ -1,0 +1,75 @@
+// Empty switch
+switch (1) {
+}
+// expect: (no output)
+
+// Switch on boolean
+var b = true;
+switch (b) {
+    case true:
+        print "true";
+        break;
+    case false:
+        print "false";
+        break;
+}
+// expect: true
+
+// Switch on nil
+var n = nil;
+switch (n) {
+    case nil:
+        print "nil";
+        break;
+    default:
+        print "not nil";
+}
+// expect: nil
+
+// Case expressions (not just literals) - if supported
+var val = 2;
+switch (val) {
+    case 1 + 1:
+        print "computed";
+        break;
+}
+// expect: computed
+
+// Switch with function call
+fun getVal() { return 3; }
+switch (getVal()) {
+    case 3:
+        print "from function";
+}
+// expect: from function
+
+// Switch on list/map (if comparable)
+var list = [1, 2];
+switch (list) {
+    case [1, 2]:
+        print "list match";
+    default:
+        print "no match";
+}
+// expect: list match (if list equality works in switch)
+
+// Case with string concatenation
+var prefix = "test";
+switch ("testvalue") {
+    case prefix + "value":
+        print "concat match";
+}
+// expect: concat match
+
+// Large switch
+var big = 50;
+switch (big) {
+    case 1: print "1"; break;
+    case 10: print "10"; break;
+    case 20: print "20"; break;
+    case 30: print "30"; break;
+    case 40: print "40"; break;
+    case 50: print "50"; break;
+    default: print "other";
+}
+// expect: 50

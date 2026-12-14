@@ -1,0 +1,18 @@
+id: LIST-009
+
+name: list iteration
+input:
+  type: file
+  file: iteration.lox
+
+expected_stdout:
+  type: file
+  file: iteration.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

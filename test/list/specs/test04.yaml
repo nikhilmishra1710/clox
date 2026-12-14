@@ -1,0 +1,18 @@
+id: LIST-004
+
+name: list push
+input:
+  type: file
+  file: push.lox
+
+expected_stdout:
+  type: file
+  file: push.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

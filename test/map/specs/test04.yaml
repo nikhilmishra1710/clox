@@ -1,0 +1,18 @@
+id: MAP-004
+
+name: map has
+input:
+  type: file
+  file: has.lox
+
+expected_stdout:
+  type: file
+  file: has.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

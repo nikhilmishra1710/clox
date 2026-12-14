@@ -1,0 +1,18 @@
+id: STRING-006
+
+name: string indexing
+input:
+  type: file
+  file: indexing.lox
+
+expected_stdout:
+  type: file
+  file: indexing.out.expected
+
+expected_stderr:
+  type: file
+  file: indexing.err.expected
+
+expected_ec: 0
+
+timeout: 10

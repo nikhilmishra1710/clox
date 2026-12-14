@@ -1,0 +1,18 @@
+id: LIST-008
+
+name: list slice
+input:
+  type: file
+  file: slice.lox
+
+expected_stdout:
+  type: file
+  file: slice.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

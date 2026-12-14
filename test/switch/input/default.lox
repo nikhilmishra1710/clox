@@ -1,0 +1,71 @@
+// Switch with default case
+var a = 5;
+switch (a) {
+    case 1:
+        print "one";
+        break;
+    case 2:
+        print "two";
+        break;
+    default:
+        print "other";
+}
+// expect: other
+
+// Default not at end
+var b = 1;
+switch (b) {
+    default:
+        print "default first";
+        break;
+    case 1:
+        print "one";
+        break;
+    case 2:
+        print "two";
+        break;
+}
+// expect: default first
+
+// Default with fallthrough
+var c = 3;
+switch (c) {
+    case 1:
+        print "one";
+    default:
+        print "default";
+    case 2:
+        print "two";
+}
+// expect: default
+// expect: two
+
+// Switch without default (no match)
+var d = 10;
+switch (d) {
+    case 1:
+        print "one";
+    case 2:
+        print "two";
+}
+// expect: (no output)
+
+// Default with string
+var s = "unknown";
+switch (s) {
+    case "known":
+        print "got it";
+    default:
+        print "not found";
+}
+// expect: not found
+
+// Default with boolean
+var flag = true;
+switch (flag) {
+    case false:
+        print "false";
+    default:
+        print "not false";
+}
+// expect: not false

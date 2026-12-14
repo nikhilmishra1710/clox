@@ -1,0 +1,44 @@
+var a = [10, 20, 30];
+
+// Traditional for loop with index
+for (var i = 0; i < a.len(); i = i + 1) {
+    print a[i];
+}
+// expect: 10
+// expect: 20
+// expect: 30
+
+// While loop with index
+var i = 0;
+while (i < a.len()) {
+    print a[i];
+    i = i + 1;
+}
+// expect: 10
+// expect: 20
+// expect: 30
+
+// Iteration with mutation
+var b = [1, 2, 3];
+for (var i = 0; i < b.len(); i = i + 1) {
+    if (b[i] == 2) {
+        b.push(4); // modify during iteration
+    }
+    print b[i];
+}
+// expect: 1
+// expect: 2
+// expect: 3
+
+// Nested iteration
+var matrix = [[1, 2], [3, 4]];
+for (var i = 0; i < matrix.len(); i = i + 1) {
+    var row = matrix[i];
+    for (var j = 0; j < row.len(); j = j + 1) {
+        print row[j];
+    }
+}
+// expect: 1
+// expect: 2
+// expect: 3
+// expect: 4

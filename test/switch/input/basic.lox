@@ -1,0 +1,56 @@
+// Basic switch on number
+var x = 2;
+switch (x) {
+    case 1:
+        print "one";
+        break;
+    case 2:
+        print "two";
+        break;
+    case 3:
+        print "three";
+        break;
+}
+// expect: two
+
+// Switch on string
+var s = "hello";
+switch (s) {
+    case "hi":
+        print "greeting";
+        break;
+    case "hello":
+        print "hello there";
+        break;
+    case "bye":
+        print "goodbye";
+        break;
+}
+// expect: hello there
+
+// Multiple cases same result
+var y = 3;
+switch (y) {
+    case 1:
+    case 2:
+    case 3:
+        print "one two or three";
+        break;
+    default:
+        print "other";
+}
+// expect: one two or three
+
+// Switch without break (fallthrough)
+var z = 1;
+switch (z) {
+    case 1:
+        print "case 1";
+    case 2:
+        print "case 2";
+    case 3:
+        print "case 3";
+}
+// expect: case 1
+// expect: case 2
+// expect: case 3
