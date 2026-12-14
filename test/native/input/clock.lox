@@ -1,0 +1,3 @@
+// Test clock() native function - just verify it returns a number
+var t = clock();
+print t > 0; // Should be true

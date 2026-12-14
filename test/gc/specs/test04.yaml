@@ -1,0 +1,18 @@
+id: GC-004
+
+name: file finalizer during GC
+input:
+  type: file
+  file: file_finalizer.lox
+
+expected_stdout:
+  type: file
+  file: file_finalizer.out.expected
+
+expected_stderr:
+  type: file
+  file: file_finalizer.err.expected
+
+expected_ec: 0
+
+timeout: 60

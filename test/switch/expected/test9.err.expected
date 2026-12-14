@@ -1,0 +1,1 @@
+[line 5] Error at continue: Can't use 'continue' inside a switch; case blocks exit automatically.

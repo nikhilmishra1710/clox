@@ -1,0 +1,18 @@
+id: GC-001
+
+name: live objects survive GC
+input:
+  type: file
+  file: live_objects_survive.lox
+
+expected_stdout:
+  type: file
+  file: live_objects_survive.out.expected
+
+expected_stderr:
+  type: file
+  file: live_objects_survive.err.expected
+
+expected_ec: 0
+
+timeout: 60

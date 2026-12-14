@@ -1,0 +1,19 @@
+// GCSTRESS-002: Closure/upvalue + string churn under DEBUG_STRESS_GC
+fun make() {
+  var v = "x";
+  fun get() { return v; }
+  fun set(s) { v = s; }
+  return get;
+}
+var g = make();
+var h = make();
+
+var s = "x";
+for (var i = 0; i < 40; i = i + 1) {
+  s = s + "y";
+  if (s.length() > 32) s = "x";
+}
+
+print g(); // x
+print h(); // x
+print s;   // some string

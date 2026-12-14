@@ -1,0 +1,18 @@
+id: GCSTRESS-001
+
+name: objects under stress GC
+input:
+  type: file
+  file: objects_under_stress.lox
+
+expected_stdout:
+  type: file
+  file: objects_under_stress.out.expected
+
+expected_stderr:
+  type: file
+  file: objects_under_stress.err.expected
+
+expected_ec: 0
+
+timeout: 60

@@ -1,0 +1,18 @@
+id: GC-003
+
+name: gray stack growth
+input:
+  type: file
+  file: gray_stack_growth.lox
+
+expected_stdout:
+  type: file
+  file: gray_stack_growth.out.expected
+
+expected_stderr:
+  type: file
+  file: gray_stack_growth.err.expected
+
+expected_ec: 0
+
+timeout: 60

@@ -1,0 +1,18 @@
+id: NATIVE-003
+
+name: List method errors
+input:
+  type: file
+  file: list_errors.lox
+
+expected_stdout:
+  type: file
+  file: list_errors.out.expected
+
+expected_stderr:
+  type: file
+  file: list_errors.err.expected
+
+expected_ec: 70
+
+timeout: 10

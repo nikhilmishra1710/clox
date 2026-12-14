@@ -1,0 +1,40 @@
+// GC-001: Objects that must survive repeated GCs
+class Box {
+  init(v) { this.value = v; }
+  get() { return this.value; }
+}
+
+fun makeCounter() {
+  var n = 0;
+  fun next() { n = n + 1; return n; }
+  return next;
+}
+
+var box = Box(41);
+var bound = box.get;
+var counter = makeCounter();
+var list = [1, 2, 3];
+var map = {"a": 1, "b": 2};
+var text = "persistent";
+
+// Generate garbage and pressure the 1 MB GC threshold.
+for (var i = 0; i < 20000; i = i + 1) {
+  var junk = Box(i);
+  junk.value = i + 1;
+  var tmp = [i, i + 1, i + 2];
+}
+
+// Also churn unique strings.
+var s = "x";
+for (var i = 0; i < 5000; i = i + 1) {
+  s = s + "y";
+  if (s.length() > 64) s = "x";
+}
+
+print bound();      // 41
+print counter();    // 1
+print counter();    // 2
+print list.len();   // 3
+print map.has("a"); // true
+print text;         // persistent
+print box.get();    // 41

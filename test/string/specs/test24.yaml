@@ -1,0 +1,18 @@
+id: STRING-24
+
+name: string find_empty_string.lox
+input:
+  type: file
+  file: errors/find_empty_string.lox
+
+expected_stdout:
+  type: file
+  file: errors/find_empty_string.out.expected
+
+expected_stderr:
+  type: file
+  file: errors/find_empty_string.err.expected
+
+expected_ec: 0
+
+timeout: 10

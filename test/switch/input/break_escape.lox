@@ -1,0 +1,8 @@
+// break cannot escape a switch to an enclosing loop.
+for (var i = 0; i < 3; i = i + 1) {
+    switch (i) {
+        case 0: {
+            break;
+        }
+    }
+}

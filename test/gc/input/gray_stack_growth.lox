@@ -1,0 +1,17 @@
+// GC-003: Gray stack growth during marking of large live graph
+var big = [];
+for (var i = 0; i < 4000; i = i + 1) {
+  big.push([i]);
+}
+
+// Allocate extra garbage to force a GC while the graph is live
+for (var i = 0; i < 20000; i = i + 1) {
+  var junk = [i, i, i];
+}
+
+var sum = 0;
+for (var i = 0; i < big.len(); i = i + 1) {
+  sum = sum + big[i][0];
+}
+print big.len(); // 4000
+print sum;       // 7998000

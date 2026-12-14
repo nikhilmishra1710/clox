@@ -1,0 +1,12 @@
+// List method error tests
+var l = [1, 2, 3];
+
+// push with wrong arg count
+l.push(); // error: expects 1 argument
+l.push(1, 2); // error: expects 1 argument
+
+// pop with wrong arg count
+l.pop(1); // error: expects 0 arguments
+
+// len with wrong arg count
+l.len(1); // error: expects 0 arguments

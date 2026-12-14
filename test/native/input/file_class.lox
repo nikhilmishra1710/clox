@@ -1,0 +1,34 @@
+// Test File native class
+// Create a temp file to read/write
+var f = File("test/native/outputs/native_temp.txt", "w");
+f.write("Hello, World!\n");
+f.write("Second line\n");
+f.close();
+
+// Read it back
+f = File("test/native/outputs/native_temp.txt", "r");
+var content = f.read();
+print content;
+f.close();
+
+// Test readline
+f = File("test/native/outputs/native_temp.txt", "r");
+var line1 = f.readline();
+var line2 = f.readline();
+var line3 = f.readline(); // Should return nil (EOF)
+print "Line1: " + line1;
+print "Line2: " + line2;
+print "Line3 (nil): " + line3;
+f.close();
+
+// Test is_eof
+f = File("test/native/outputs/native_temp.txt", "r");
+print "EOF before read: " + f.is_eof();
+var _ = f.read();
+print "EOF after read: " + f.is_eof();
+f.close();
+
+// Test write to closed file (should error)
+f = File("test/native/outputs/native_temp.txt", "w");
+f.close();
+f.write("Should error"); // This will error at runtime

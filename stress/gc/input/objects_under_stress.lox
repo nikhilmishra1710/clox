@@ -1,0 +1,20 @@
+// GCSTRESS-001: Object churn under DEBUG_STRESS_GC
+class Box { init(v) { this.v = v; } get() { return this.v; } }
+fun counter() { var n = 0; fun next() { n = n + 1; return n; } return next; }
+var b = Box(7);
+var c = counter();
+var l = [1, 2, 3];
+var m = {"a": 1};
+
+for (var i = 0; i < 50; i = i + 1) {
+  var t = Box(i);
+  t.get();
+  var u = [i, i];
+  var w = {"k": i};
+}
+
+print b.get(); // 7
+print c(); // 1
+print c(); // 2
+print l.len(); // 3
+print m.has("a"); // true

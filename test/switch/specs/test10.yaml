@@ -1,0 +1,18 @@
+id: SWITCH-010
+
+name: switch default not last
+input:
+  type: file
+  file: default_not_last.lox
+
+expected_stdout:
+  type: file
+  file: test10.out.expected
+
+expected_stderr:
+  type: file
+  file: test10.err.expected
+
+expected_ec: 65
+
+timeout: 10

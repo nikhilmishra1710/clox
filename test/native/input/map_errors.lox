@@ -1,0 +1,18 @@
+// Map method error tests
+var m = {"a": 1, "b": 2};
+
+// has with wrong args
+m.has(); // error: expects 1 string key
+m.has(123); // error: key must be string
+m.has("a", "b"); // error: expects 1 string key
+
+// remove with wrong args
+m.remove(); // error: expects 1 string key
+m.remove(123); // error: key must be string
+m.remove("a", "b"); // error: expects 1 string key
+
+// len with wrong arg count
+m.len(1); // error: expects 0 arguments
+
+// keys with wrong arg count
+m.keys(1); // error: expects 0 arguments

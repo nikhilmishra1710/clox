@@ -1,0 +1,18 @@
+id: STRING-12
+
+name: string length_wrong_args.lox
+input:
+  type: file
+  file: errors/length_wrong_args.lox
+
+expected_stdout:
+  type: file
+  file: errors/length_wrong_args.out.expected
+
+expected_stderr:
+  type: file
+  file: errors/length_wrong_args.err.expected
+
+expected_ec: 70
+
+timeout: 10

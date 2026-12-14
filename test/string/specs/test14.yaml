@@ -1,0 +1,18 @@
+id: STRING-14
+
+name: string slice_wrong_arg_count1.lox
+input:
+  type: file
+  file: errors/slice_wrong_arg_count1.lox
+
+expected_stdout:
+  type: file
+  file: errors/slice_wrong_arg_count1.out.expected
+
+expected_stderr:
+  type: file
+  file: errors/slice_wrong_arg_count1.err.expected
+
+expected_ec: 70
+
+timeout: 10

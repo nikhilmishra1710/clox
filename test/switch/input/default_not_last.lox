@@ -1,0 +1,5 @@
+// default must be the last clause.
+switch (1) {
+    default: { print "default"; }
+    case 1: { print "one"; }
+}

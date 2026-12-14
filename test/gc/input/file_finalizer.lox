@@ -1,0 +1,11 @@
+// GC-004: File finalizer runs during GC
+for (var i = 0; i < 50; i = i + 1) {
+  var f = File("test/gc/input/file_finalizer.lox", "r");
+}
+
+// Force GC by allocating.
+var junk = [];
+for (var i = 0; i < 20000; i = i + 1) {
+  junk.push(i);
+}
+print "finalizer ok";

@@ -1,0 +1,18 @@
+id: NATIVE-002
+
+name: File class basic operations
+input:
+  type: file
+  file: file_class.lox
+
+expected_stdout:
+  type: file
+  file: file_class.out.expected
+
+expected_stderr:
+  type: file
+  file: file_class.err.expected
+
+expected_ec: 70
+
+timeout: 10

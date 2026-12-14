@@ -1,0 +1,18 @@
+id: STRING-21
+
+name: string find_wrong_arg_count2.lox
+input:
+  type: file
+  file: errors/find_wrong_arg_count2.lox
+
+expected_stdout:
+  type: file
+  file: errors/find_wrong_arg_count2.out.expected
+
+expected_stderr:
+  type: file
+  file: errors/find_wrong_arg_count2.err.expected
+
+expected_ec: 70
+
+timeout: 10

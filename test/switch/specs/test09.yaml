@@ -1,0 +1,18 @@
+id: SWITCH-009
+
+name: switch continue escape
+input:
+  type: file
+  file: continue_escape.lox
+
+expected_stdout:
+  type: file
+  file: test9.out.expected
+
+expected_stderr:
+  type: file
+  file: test9.err.expected
+
+expected_ec: 65
+
+timeout: 10

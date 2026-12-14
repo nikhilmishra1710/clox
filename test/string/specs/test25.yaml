@@ -1,0 +1,18 @@
+id: STRING-25
+
+name: string find_not_found.lox
+input:
+  type: file
+  file: errors/find_not_found.lox
+
+expected_stdout:
+  type: file
+  file: errors/find_not_found.out.expected
+
+expected_stderr:
+  type: file
+  file: errors/find_not_found.err.expected
+
+expected_ec: 0
+
+timeout: 10

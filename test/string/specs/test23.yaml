@@ -1,0 +1,18 @@
+id: STRING-23
+
+name: string find_non_string_arg2.lox
+input:
+  type: file
+  file: errors/find_non_string_arg2.lox
+
+expected_stdout:
+  type: file
+  file: errors/find_non_string_arg2.out.expected
+
+expected_stderr:
+  type: file
+  file: errors/find_non_string_arg2.err.expected
+
+expected_ec: 70
+
+timeout: 10
