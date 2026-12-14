@@ -63,6 +63,7 @@ typedef struct LoopCompiler {
     int breakJumps[64];
     int breakCount;
     int tryDepth;
+    int switchDepth;
 } LoopCompiler;
 
 typedef struct Compiler {
@@ -75,6 +76,7 @@ typedef struct Compiler {
     Upvalue upvalues[UINT8_COUNT];
     int scopeDepth;
     int tryDepth;
+    int switchDepth;
 } Compiler;
 
 typedef struct ClassCompiler {
@@ -217,6 +219,7 @@ static void initCompiler(Compiler* compiler, FunctionType type) {
     compiler->localCount = 0;
     compiler->scopeDepth = 0;
     compiler->tryDepth = 0;
+    compiler->switchDepth = 0;
     compiler->function = newFunction();
     current = compiler;
     if (type != TYPE_SCRIPT) {
@@ -244,6 +247,7 @@ static void initLoopCompiler(LoopCompiler* loop, int start) {
     loop->scopeDepth = current->scopeDepth;
     loop->breakCount = 0;
     loop->tryDepth = current->tryDepth;
+    loop->switchDepth = current->switchDepth;
     current->currentLoop = loop;
 }
 
@@ -441,6 +445,10 @@ static void breakStatement(void) {
         error("Can't use 'break' outside of a loop.");
         return;
     }
+    if (current->currentLoop->switchDepth < current->switchDepth) {
+        error("Can't use 'break' inside a switch; case blocks exit automatically.");
+        return;
+    }
     consume(TOKEN_SEMICOLON, "Expect ';' after 'break'.");
 
     // Pop/close any locals declared inside the loop
@@ -458,6 +466,10 @@ static void breakStatement(void) {
 static void continueStatement(void) {
     if (current->currentLoop == NULL) {
         error("Can't use 'continue' outside of a loop.");
+        return;
+    }
+    if (current->currentLoop->switchDepth < current->switchDepth) {
+        error("Can't use 'continue' inside a switch; case blocks exit automatically.");
         return;
     }
     consume(TOKEN_SEMICOLON, "Expect ';' after 'continue'.");
@@ -1311,7 +1323,19 @@ static void switchStatement(void) {
 
     consume(TOKEN_LEFT_BRACE, "Expected '{' after condition.");
 
-    emitByte(OP_STORE_SWITCH);
+    if (current->localCount == UINT8_COUNT) {
+        error("Too many local variables in function.");
+        return;
+    }
+
+    // Reserve a local slot for the switch value so following locals use the correct stack slots.
+    Local* switchLocal = &current->locals[current->localCount++];
+    switchLocal->depth = current->scopeDepth;
+    switchLocal->isCaptured = false;
+    switchLocal->name.start = "";
+    switchLocal->name.length = 0;
+
+    current->switchDepth++;
 
     int caseJumps[256];
     int caseCount = 0;
@@ -1320,19 +1344,33 @@ static void switchStatement(void) {
         expression();
         emitByte(OP_COMPARE_SWITCH);
         consume(TOKEN_COLON, "Expected ':' after case value.");
+
         int jumpNext = emitJump(OP_JUMP_IF_FALSE);
+        emitByte(OP_POP); // Comparison was true.
 
-        statement();
+        consume(TOKEN_LEFT_BRACE, "Expected '{' after ':'.");
+        beginScope();
+        block();
+        endScope();
 
+        if (caseCount == 256) {
+            error("Too many cases in switch.");
+            return;
+        }
         caseJumps[caseCount++] = emitJump(OP_JUMP);
 
         patchJump(jumpNext);
+        emitByte(OP_POP); // Comparison was false.
     }
 
     if (match(TOKEN_DEFAULT)) {
         consume(TOKEN_COLON, "Expect ':' after 'default'.");
-        while (!check(TOKEN_RIGHT_BRACE) && !check(TOKEN_EOF)) {
-            statement();
+        consume(TOKEN_LEFT_BRACE, "Expected '{' after ':'.");
+        beginScope();
+        block();
+        endScope();
+        if (check(TOKEN_CASE)) {
+            errorAtCurrent("Default case must be last.");
         }
     }
 
@@ -1341,6 +1379,11 @@ static void switchStatement(void) {
     for (int i = 0; i < caseCount; i++) {
         patchJump(caseJumps[i]);
     }
+
+    emitByte(OP_POP); // Discard the switch value.
+    current->localCount--;
+
+    current->switchDepth--;
 }
 
 static void synchronize(void) {

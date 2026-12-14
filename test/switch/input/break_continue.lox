@@ -1,54 +1,37 @@
-// break in switch inside loop
-for (var i = 0; i < 5; i = i + 1) {
-    switch (i) {
-        case 0:
-            print "zero";
-            break;
-        case 2:
-            print "two";
-            break;
-        case 4:
-            print "four - breaking loop";
-            break; // This breaks the switch, not the loop
-    }
-    if (i == 4) break; // Need explicit break for loop
-}
-// expect: zero
-// expect: two
-// expect: four - breaking loop
-
-// continue in switch inside loop
-for (var i = 0; i < 5; i = i + 1) {
-    switch (i) {
-        case 1:
-        case 3:
-            print "odd: ${i}";
-            continue; // This continues the loop, not the switch
-    }
-    print "even: ${i}";
-}
-// expect: even: 0
-// expect: odd: 1
-// expect: even: 2
-// expect: odd: 3
-// expect: even: 4
-
-// break in nested switch
+// Cases exit automatically without break.
 var x = 1;
 switch (x) {
-    case 1:
-        switch (x) {
-            case 1:
-                print "inner 1";
-                break; // breaks inner switch
-            case 2:
-                print "inner 2";
-        }
-        print "after inner";
-        break;
+    case 1: { print "one"; }
+    case 2: { print "two"; }
 }
-// expect: inner 1
-// expect: after inner
+// expect: one
 
-// break with label-like behavior (if supported)
-// Not testing labeled break unless implemented
+// break/continue inside loops declared in a case stay in the loop.
+switch (1) {
+    case 1: {
+        for (var i = 0; i < 5; i = i + 1) {
+            if (i == 1) continue;
+            if (i == 4) break;
+            print i;
+        }
+        print "after loop";
+    }
+}
+// expect: 0
+// expect: 2
+// expect: 3
+// expect: after loop
+
+// break targets the nearest loop.
+switch (1) {
+    case 1: {
+        for (var i = 0; i < 2; i = i + 1) {
+            for (var j = 0; j < 3; j = j + 1) {
+                if (j == 1) break;
+                print i * 10 + j;
+            }
+        }
+    }
+}
+// expect: 0
+// expect: 10

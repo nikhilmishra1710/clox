@@ -712,13 +712,9 @@ static InterpretResult run(void) {
             frame->ip -= offset;
             break;
         }
-        case OP_STORE_SWITCH: {
-            vm.switchValue = pop();
-            break;
-        }
         case OP_COMPARE_SWITCH: {
             Value caseValue = pop();
-            push(BOOL_VAL(valuesEqual(vm.switchValue, caseValue)));
+            push(BOOL_VAL(valuesEqual(peek(0), caseValue)));
             break;
         }
         case OP_CALL: {

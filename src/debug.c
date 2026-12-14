@@ -134,8 +134,6 @@ int disassembleInstruction(Chunk* chunk, int offset) {
         return jumpInstruction("OP_JUMP", 1, chunk, offset);
     case OP_JUMP_IF_FALSE:
         return jumpInstruction("OP_JUMP_IF_FALSE", 1, chunk, offset);
-    case OP_STORE_SWITCH:
-        return simpleInstruction("OP_STORE_SWITCH", offset);
     case OP_COMPARE_SWITCH:
         return simpleInstruction("OP_COMPARE_SWITCH", offset);
     case OP_LOOP:

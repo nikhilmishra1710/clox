@@ -10,6 +10,7 @@ TEST_DIR := "test/*"
 COVERAGE_DIR := coverage-report
 COVERAGE_BIN := $(BIN_DIR)/coverage/$(PROJECT_NAME)
 TEST_TARGET := $(BIN_DIR)/test/$(PROJECT_NAME)
+GC_BIN := $(BIN_ROOT)/gc/$(PROJECT_NAME)
 
 CC := gcc
 LD := $(CC)
@@ -43,8 +44,10 @@ else ifeq ($(BUILD_TYPE),test)
 else ifeq ($(BUILD_TYPE),coverage)
   CFLAGS += -g -O0 $(COVERAGE_FLAGS)
   LDFLAGS += $(COVERAGE_FLAGS)
+else ifeq ($(BUILD_TYPE),gc)
+  CFLAGS += -g -O0 -DDEBUG_STRESS_GC
 else
-  $(error Unknown BUILD_TYPE '$(BUILD_TYPE)' (use debug|release|test|coverage))
+  $(error Unknown BUILD_TYPE '$(BUILD_TYPE)' (use debug|release|test|coverage|gc))
 endif
 
 BUILD_DIR := $(OBJ_DIR)/$(BUILD_TYPE)
@@ -145,6 +148,12 @@ release:
 	$(MAKE) BUILD_TYPE=release
 	@echo "Release version built"
 
+.PHONY: gc-test
+gc-test:
+	$(MAKE) BUILD_TYPE=gc
+	@echo "Running GC stress tests..."
+	./tester.sh $(BIN_ROOT)/gc/$(PROJECT_NAME) 'stress/*'
+
 .PHONY: help
 help:
 	@echo "Production Makefile for $(PROJECT_NAME)"
@@ -163,6 +172,7 @@ help:
 	@echo "  test         - Run tests"
 	@echo "  coverage     - Generate code coverage report"
 	@echo "  release      - Build optimized release version"
+	@echo "  gc-test      - Build with DEBUG_STRESS_GC and run stress/gc tests"
 	@echo "  help         - Show this help message"
 	@echo ""
 	@echo "Build types:"
@@ -170,4 +180,5 @@ help:
 	@echo "  BUILD_TYPE=release  - Optimized"
 	@echo "  BUILD_TYPE=test     - Debug build for the test runner"
 	@echo "  BUILD_TYPE=coverage - Build with coverage flags"
+	@echo "  BUILD_TYPE=gc       - Debug build with DEBUG_STRESS_GC"
 	@echo ""

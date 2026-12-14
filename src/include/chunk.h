@@ -39,7 +39,6 @@ typedef enum {
     OP_JUMP,
     OP_JUMP_IF_FALSE,
     OP_LOOP,
-    OP_STORE_SWITCH,
     OP_COMPARE_SWITCH,
     OP_CALL,
     OP_INVOKE,

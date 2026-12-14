@@ -1,86 +1,85 @@
-// return in switch
+// return from a case.
 fun testReturn(x) {
     switch (x) {
-        case 1:
-            return "one";
-        case 2:
-            return "two";
-        default:
-            return "other";
+        case 1: { return "one"; }
+        case 2: { return "two"; }
+        default: { return "other"; }
     }
 }
-print testReturn(1); // expect: one
-print testReturn(2); // expect: two
-print testReturn(3); // expect: other
+print testReturn(1);
+print testReturn(2);
+print testReturn(3);
+// expect: one
+// expect: two
+// expect: other
 
-// throw in switch
+// throw from a case caught outside the switch.
 fun testThrow(x) {
     switch (x) {
-        case 1:
-            throw "error 1";
-        case 2:
-            throw "error 2";
-        default:
-            return "ok";
+        case 1: { throw "error 1"; }
+        case 2: { throw "error 2"; }
+        default: { return "ok"; }
     }
 }
 try {
     testThrow(1);
 } catch (e) {
-    print "caught: ${e}"; // expect: caught: error 1
+    print "caught: ${e}";
 }
-try {
-    testThrow(2);
-} catch (e) {
-    print "caught: ${e}"; // expect: caught: error 2
-}
-print testThrow(3); // expect: ok
+print testThrow(3);
+// expect: caught: error 1
+// expect: ok
 
-// return in try inside switch
+// try/catch inside a case.
 fun testTryInSwitch(x) {
     switch (x) {
-        case 1:
+        case 1: {
             try {
                 return "try return";
             } catch (e) {
                 return "catch";
             }
-        case 2:
+        }
+        case 2: {
             try {
                 throw "err";
             } catch (e) {
                 return "caught in switch";
             }
+        }
     }
 }
-print testTryInSwitch(1); // expect: try return
-print testTryInSwitch(2); // expect: caught in switch
+print testTryInSwitch(1);
+print testTryInSwitch(2);
+// expect: try return
+// expect: caught in switch
 
-// break/continue in try inside switch inside loop
-for (var i = 0; i < 3; i = i + 1) {
-    switch (i) {
-        case 0:
-            try {
-                print "i=0 try";
-            } catch (e) {
-                print "i=0 catch";
+// switch inside try/catch.
+try {
+    switch (1) {
+        case 1: { throw "switch error"; }
+    }
+} catch (e) {
+    print "outer caught: ${e}";
+}
+// expect: outer caught: switch error
+
+// Closures capture locals declared in a case block.
+fun makeCounter(start) {
+    switch (start) {
+        case 1: {
+            var count = start;
+            fun next() {
+                count = count + 1;
+                return count;
             }
-            break;
-        case 1:
-            try {
-                print "i=1 try";
-            } catch (e) {
-                print "i=1 catch";
-            }
-            continue;
-        case 2:
-            try {
-                throw "err";
-            } catch (e) {
-                print "i=2 catch";
-            }
+            return next;
+        }
+        default: { return nil; }
     }
 }
-// expect: i=0 try
-// expect: i=1 try
-// expect: i=2 catch
+var counter = makeCounter(1);
+print counter();
+print counter();
+// expect: 2
+// expect: 3

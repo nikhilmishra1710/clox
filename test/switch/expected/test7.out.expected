@@ -1,0 +1,10 @@
+one
+two
+other
+caught: error 1
+ok
+try return
+caught in switch
+outer caught: switch error
+2
+3

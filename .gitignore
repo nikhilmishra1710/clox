@@ -60,7 +60,9 @@ bin/
 obj/
 coverage-report/
 test/**/outputs/
+stress/**/outputs/
 src/output.txt
 src/error.txt
+coverage.info
 .cache/
 compile_commands.json

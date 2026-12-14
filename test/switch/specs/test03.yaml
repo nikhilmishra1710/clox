@@ -13,6 +13,6 @@ expected_stderr:
   type: file
   file: test3.err.expected
 
-expected_ec: 65
+expected_ec: 0
 
 timeout: 10

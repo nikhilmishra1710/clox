@@ -1,3 +1,0 @@
-[line 6] Error at break: Expected 'case'.
-[line 20] Error at break: Can't use 'break' outside of a loop.
-[line 37] Error at case: Expect expression.
