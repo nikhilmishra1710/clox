@@ -8,8 +8,8 @@ LIB_DIR := lib
 INC_DIR := src/include
 TEST_DIR := "test/*"
 COVERAGE_DIR := coverage-report
-COVERAGE_BIN  := $(BIN_DIR)/coverage/$(PROJECT_NAME)
-TEST_TARGET := bin/test/clox
+COVERAGE_BIN := $(BIN_DIR)/coverage/$(PROJECT_NAME)
+TEST_TARGET := $(BIN_DIR)/test/$(PROJECT_NAME)
 
 CC := gcc
 LD := $(CC)
@@ -31,30 +31,25 @@ OPTIMIZATION := -O2
 DEBUG_FLAGS := -DDEBUG
 RELEASE_FLAGS := -DNDEBUG -UDEBUG
 
+BIN_ROOT := $(BIN_DIR)
 BUILD_TYPE ?= debug
 
 ifeq ($(BUILD_TYPE),debug)
-    CFLAGS += -g $(DEBUG_FLAGS) -O0
-    BUILD_DIR := $(OBJ_DIR)/debug
-	TARGET := $(BIN_DIR)/debug/$(PROJECT_NAME)
-	BIN_DIR := $(BIN_DIR)/debug
+  CFLAGS += -g $(DEBUG_FLAGS) -O0
 else ifeq ($(BUILD_TYPE),release)
-    CFLAGS += $(RELEASE_FLAGS) $(OPTIMIZATION)
-    BUILD_DIR := $(OBJ_DIR)/release
-	TARGET := $(BIN_DIR)/release/$(PROJECT_NAME)
-	BIN_DIR := $(BIN_DIR)/release
+  CFLAGS += $(RELEASE_FLAGS) $(OPTIMIZATION)
 else ifeq ($(BUILD_TYPE),test)
-	CFLAGS += -g -O0
-    BUILD_DIR := $(OBJ_DIR)/test
-	TARGET := $(BIN_DIR)/test/$(PROJECT_NAME)
-	BIN_DIR := $(BIN_DIR)/test
-else ifeq ($(BUILD_TYPE),coverage) 
-    CFLAGS += -g -O0 $(COVERAGE_FLAGS)
-    LDFLAGS += $(COVERAGE_FLAGS)
-    BUILD_DIR := $(OBJ_DIR)/coverage
-	TARGET := $(BIN_DIR)/coverage/$(PROJECT_NAME)
-	BIN_DIR := $(BIN_DIR)/coverage
+  CFLAGS += -g -O0
+else ifeq ($(BUILD_TYPE),coverage)
+  CFLAGS += -g -O0 $(COVERAGE_FLAGS)
+  LDFLAGS += $(COVERAGE_FLAGS)
+else
+  $(error Unknown BUILD_TYPE '$(BUILD_TYPE)' (use debug|release|test|coverage))
 endif
+
+BUILD_DIR := $(OBJ_DIR)/$(BUILD_TYPE)
+BIN_DIR   := $(BIN_ROOT)/$(BUILD_TYPE)
+TARGET    := $(BIN_DIR)/$(PROJECT_NAME)
 
 SRCS := $(shell find $(SRC_DIR) -name '*.c')
 OBJS := $(SRCS:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
@@ -105,11 +100,21 @@ size: $(TARGET)
 .PHONY: clean
 clean:
 	@echo "Cleaning build artifacts"
-	rm -rf $(OBJ_DIR) $(BIN_DIR) $(LIB_DIR) $(COVERAGE_DIR)
-	
+	rm -rf $(OBJ_DIR) $(BIN_ROOT) $(LIB_DIR) $(COVERAGE_DIR)
+
+# Generates compile_commands.json (used by VS Code F12 / IntelliSense / clangd)
+compile_commands.json: $(SRCS) $(HDR_FILES) Makefile
+	@command -v bear >/dev/null || { echo "bear not installed: sudo apt install bear"; exit 1; }
+	@echo "Generating compile_commands.json"
+	@$(MAKE) --no-print-directory clean
+	bear -- $(MAKE) --no-print-directory BUILD_TYPE=debug
+
+.PHONY: compdb
+compdb: compile_commands.json
+
 .PHONY: lint
-lint:
-	clang-tidy $(SRCS) -- $(CFLAGS)
+lint: compile_commands.json
+	clang-tidy -p . $(SRCS)
 
 .PHONY: format
 format:
@@ -144,7 +149,7 @@ release:
 help:
 	@echo "Production Makefile for $(PROJECT_NAME)"
 	@echo ""
-	@echo "Usage: make [target] [BUILD_TYPE=debug|release]"
+	@echo "Usage: make [target] [BUILD_TYPE=debug|release|test|coverage]"
 	@echo ""
 	@echo "Targets:"
 	@echo "  all          - Build the project (default)"
@@ -152,13 +157,17 @@ help:
 	@echo "  run          - Build and run the executable"
 	@echo "  size         - Show size of executable"
 	@echo "  clean        - Remove build artifacts"
-	@echo "  lint    	  - Run clang-tidy on source files"
-	@echo "  help         - Show this help message"
+	@echo "  compdb       - Generate compile_commands.json (needs bear)"
+	@echo "  lint         - Run clang-tidy using compile_commands.json"
+	@echo "  format       - Run clang-format on sources and headers"
 	@echo "  test         - Run tests"
 	@echo "  coverage     - Generate code coverage report"
+	@echo "  release      - Build optimized release version"
+	@echo "  help         - Show this help message"
 	@echo ""
 	@echo "Build types:"
-	@echo "  BUILD_TYPE=debug   - Build with debug symbols (default)"
-	@echo "  BUILD_TYPE=release - Build optimized version"
+	@echo "  BUILD_TYPE=debug    - Debug symbols, -O0 (default)"
+	@echo "  BUILD_TYPE=release  - Optimized"
+	@echo "  BUILD_TYPE=test     - Debug build for the test runner"
 	@echo "  BUILD_TYPE=coverage - Build with coverage flags"
 	@echo ""

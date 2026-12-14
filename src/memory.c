@@ -4,6 +4,7 @@
 #include "include/table.h"
 #include "include/value.h"
 #include "include/vm.h"
+#include <stdlib.h>
 
 #ifdef DEBUG_LOG_GC
 #include "include/debug.h"
@@ -261,7 +262,7 @@ static void sweep(void) {
     }
 }
 
-void collectGarbage() {
+void collectGarbage(void) {
 #ifdef DEBUG_LOG_GC
     printf("======GC Start======\n");
     size_t before = vm.bytesAllocated;
@@ -279,7 +280,7 @@ void collectGarbage() {
 #endif
 }
 
-void freeObjects() {
+void freeObjects(void) {
     Obj* object = vm.objects;
     while (object != NULL) {
         Obj* next = object->next;

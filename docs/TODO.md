@@ -47,8 +47,8 @@
    - [ ] Add test cases in `test/exception/` folder
 
 9. **Module System (`import "foo.lox"`)** (Per-module isolated globals, module caching, and relative path resolution)
-   - [ ] Implementation
-   - [ ] Basic sanity
+   - [X] Implementation
+   - [X] Basic sanity
    - [ ] Add test cases in `test/module/` folder
 
 10. **Static Class Methods & Getters** (`class Math { static square(x) { ... } }` and parameterless property getters)

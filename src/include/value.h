@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include <stdint.h>
+#include <string.h>
 
 typedef struct Obj Obj;
 typedef struct ObjString ObjString;

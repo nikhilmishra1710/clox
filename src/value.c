@@ -1,6 +1,7 @@
 #include "include/value.h"
 #include "include/memory.h"
 #include "include/object.h"
+#include <stdio.h>
 
 void initValueArray(ValueArray* array) {
     array->capacity = 0;

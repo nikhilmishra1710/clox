@@ -7,6 +7,8 @@
 #include "include/object.h"
 #include "include/table.h"
 #include "include/value.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 VM vm;
 
@@ -130,7 +132,7 @@ void push(Value value) {
     vm.stackTop++;
 }
 
-Value pop() {
+Value pop(void) {
     vm.stackTop--;
     return *vm.stackTop;
 }

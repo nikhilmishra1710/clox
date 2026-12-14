@@ -5,6 +5,7 @@
 #include "include/scanner.h"
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #define UINT8_COUNT UINT8_MAX + 1
 
@@ -1031,7 +1032,7 @@ static ParseRule* getRule(TokenType type) {
     return &rules[type];
 }
 
-static void expression() {
+static void expression(void) {
     parsePrecedence(PREC_ASSIGNMENT);
 }
 
@@ -1378,7 +1379,7 @@ static void importStatement(void) {
     emitBytes(OP_IMPORT, pathConstant);
 }
 
-static void statement() {
+static void statement(void) {
     if (match(TOKEN_PRINT)) {
         printStatement();
     } else if (match(TOKEN_SWITCH)) {
@@ -1410,7 +1411,7 @@ static void statement() {
     }
 }
 
-static void declaration() {
+static void declaration(void) {
     if (match(TOKEN_CLASS)) {
         classDeclaration();
     } else if (match(TOKEN_FUN)) {
@@ -1441,7 +1442,7 @@ ObjFunction* compile(const char* source) {
     return parser.hadError ? NULL : function;
 }
 
-void markCompilerRoots() {
+void markCompilerRoots(void) {
     Compiler* compiler = current;
     while (compiler != NULL) {
         markObject((Obj*) compiler->function);

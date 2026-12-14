@@ -3,6 +3,7 @@
 #include "include/object.h" // IWYU pragma: keep
 #include "include/value.h"
 #include "include/vm.h"
+#include <stdio.h>
 
 #define TABLE_MAX_LOAD 0.75
 

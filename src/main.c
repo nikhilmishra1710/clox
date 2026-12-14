@@ -1,5 +1,7 @@
 #include "include/common.h"
 #include "include/vm.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 static void repl(void) {
 #define MAX_LENGTH 1024

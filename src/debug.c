@@ -2,6 +2,7 @@
 #include "include/chunk.h"
 #include "include/object.h"
 #include "include/value.h"
+#include <stdio.h>
 
 void disassembleChunk(Chunk* chunk, const char* name) {
     printf("== %s ==\n", name);

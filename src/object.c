@@ -3,6 +3,7 @@
 #include "include/table.h"
 #include "include/value.h"
 #include "include/vm.h"
+#include <stdio.h>
 
 #define ALLOCATE_OBJ(type, objectType) (type*) allocateObject(sizeof(type), objectType)
 
@@ -51,7 +52,7 @@ ObjClosure* newClosure(ObjFunction* function) {
     return closure;
 }
 
-ObjFunction* newFunction() {
+ObjFunction* newFunction(void) {
     ObjFunction* function = ALLOCATE_OBJ(ObjFunction, OBJ_FUNCTION);
     function->arity = 0;
     function->upvalueCount = 0;

@@ -62,4 +62,5 @@ coverage-report/
 test/**/outputs/
 src/output.txt
 src/error.txt
-tests/**
+.cache/
+compile_commands.json

@@ -2,6 +2,8 @@
 #include "include/object.h"
 #include "include/vm.h"
 #include "time.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 void runtimeError(const char* format, ...);
 
