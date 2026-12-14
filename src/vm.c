@@ -9,6 +9,7 @@
 #include "include/value.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 VM vm;
 
@@ -111,6 +112,7 @@ void initVM(void) {
     initTable(&vm.strings);
     initTable(&vm.modules);
     vm.currentModule = NULL;
+    vm.scriptPath = NULL;
     vm.initString = NULL;
     vm.initString = copyString("init", 4);
 
@@ -409,6 +411,86 @@ static char* readModuleFile(const char* filePath) {
     buffer[bytesRead] = '\0';
     fclose(file);
     return buffer;
+}
+
+static char* copyPath(const char* path) {
+    size_t length = strlen(path);
+    char* copy = (char*) malloc(length + 1);
+    if (copy == NULL)
+        return NULL;
+    memcpy(copy, path, length + 1);
+    return copy;
+}
+
+static char* normalizePath(char* path) {
+    bool absolute = path[0] == '/';
+    size_t write = 0;
+    size_t read = 0;
+
+    if (absolute) {
+        path[write++] = '/';
+        read = 1;
+    }
+
+    while (path[read] != '\0') {
+        while (path[read] == '/')
+            read++;
+        if (path[read] == '\0')
+            break;
+
+        size_t start = read;
+        while (path[read] != '\0' && path[read] != '/')
+            read++;
+        size_t segmentLength = read - start;
+
+        if (segmentLength == 1 && path[start] == '.')
+            continue;
+
+        if (segmentLength == 2 && path[start] == '.' && path[start + 1] == '.') {
+            size_t root = absolute ? 1 : 0;
+            if (write > root) {
+                while (write > root && path[write - 1] != '/')
+                    write--;
+                if (write > root && path[write - 1] == '/')
+                    write--;
+            }
+            continue;
+        }
+
+        if (write > (absolute ? 1u : 0u) && path[write - 1] != '/')
+            path[write++] = '/';
+        memmove(path + write, path + start, segmentLength);
+        write += segmentLength;
+    }
+
+    if (write == 0)
+        path[write++] = '.';
+    path[write] = '\0';
+    return path;
+}
+
+static char* resolveModulePath(const ObjModule* importer, const char* requested) {
+    if (requested[0] == '/') {
+        char* path = copyPath(requested);
+        return path == NULL ? NULL : normalizePath(path);
+    }
+
+    const char* base = importer != NULL ? importer->name->chars : vm.scriptPath;
+    const char* slash = base != NULL ? strrchr(base, '/') : NULL;
+    if (slash == NULL) {
+        char* path = copyPath(requested);
+        return path == NULL ? NULL : normalizePath(path);
+    }
+
+    size_t dirLength = (size_t) (slash - base);
+    size_t requestedLength = strlen(requested);
+    char* path = (char*) malloc(dirLength + requestedLength + 2);
+    if (path == NULL)
+        return NULL;
+    memcpy(path, base, dirLength);
+    path[dirLength] = '/';
+    memcpy(path + dirLength + 1, requested, requestedLength + 1);
+    return normalizePath(path);
 }
 
 static InterpretResult run(void) {
@@ -1054,27 +1136,41 @@ static InterpretResult run(void) {
             break;
         }
         case OP_IMPORT: {
-            ObjString* path = READ_STRING();
+            ObjString* requested = READ_STRING();
+            char* resolvedPath =
+                resolveModulePath(frame->closure->function->module, requested->chars);
+            if (resolvedPath == NULL) {
+                runtimeError("Out of memory while resolving module '%s'.", requested->chars);
+                return INTERPRET_RUNTIME_ERROR;
+            }
+            ObjString* path = copyString(resolvedPath, (int) strlen(resolvedPath));
+            free(resolvedPath);
+
             Value moduleVal;
             if (tableGet(&vm.modules, path, &moduleVal)) {
                 push(moduleVal);
                 break;
             }
+
+            push(OBJ_VAL(path));
             char* source = readModuleFile(path->chars);
             if (source == NULL) {
+                pop();
                 runtimeError("Could not open module file '%s'.", path->chars);
                 return INTERPRET_RUNTIME_ERROR;
             }
 
             ObjModule* prevModule = vm.currentModule;
             ObjModule* module = newModule(path);
+            push(OBJ_VAL(module));
             vm.currentModule = module;
-
             tableSet(&vm.modules, path, OBJ_VAL(module));
+            pop();
 
             ObjFunction* function = compile(source);
             free(source);
             vm.currentModule = prevModule;
+            pop();
 
             if (function == NULL) {
                 return INTERPRET_COMPILE_ERROR;
@@ -1102,7 +1198,8 @@ static InterpretResult run(void) {
 #undef READ_BYTE
 }
 
-InterpretResult interpret(const char* source) {
+InterpretResult interpret(const char* source, const char* scriptPath) {
+    vm.scriptPath = scriptPath;
     ObjFunction* function = compile(source);
     if (function == NULL)
         return INTERPRET_COMPILE_ERROR;

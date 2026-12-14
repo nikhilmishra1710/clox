@@ -1,0 +1,18 @@
+id: MODULE-002
+
+name: module cache identity
+input:
+  type: file
+  file: cache.lox
+
+expected_stdout:
+  type: file
+  file: cache.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

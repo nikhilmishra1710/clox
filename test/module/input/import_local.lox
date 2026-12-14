@@ -1,0 +1,7 @@
+fun load() {
+    import "lib.lox";
+    var local = 5;
+    return local;
+}
+
+print load();

@@ -1,0 +1,7 @@
+try {
+    throw 42;
+} catch {
+    print "caught";
+}
+
+print "done";

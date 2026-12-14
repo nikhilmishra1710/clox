@@ -1,0 +1,4 @@
+var lib = import "lib.lox";
+var p = lib.Point(2, 3);
+print p.sum();
+print p.x;

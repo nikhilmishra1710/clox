@@ -1,0 +1,18 @@
+id: CLOSURE-016
+
+name: loop captured anonymous function
+input:
+  type: file
+  file: lambda_loop.lox
+
+expected_stdout:
+  type: file
+  file: lambda_loop.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

@@ -1,0 +1,18 @@
+id: EXCEPTION-004
+
+name: unwind function frames
+input:
+  type: file
+  file: function_unwind.lox
+
+expected_stdout:
+  type: file
+  file: function_unwind.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

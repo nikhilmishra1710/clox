@@ -1,0 +1,18 @@
+id: MODULE-010
+
+name: statement import preserves local slots
+input:
+  type: file
+  file: import_local.lox
+
+expected_stdout:
+  type: file
+  file: import_local.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

@@ -1,0 +1,18 @@
+id: MODULE-006
+
+name: module closure state
+input:
+  type: file
+  file: counter.lox
+
+expected_stdout:
+  type: file
+  file: counter.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

@@ -1,0 +1,6 @@
+She said "hello".
+"start and end"
+value: "inner"
+literal: ${name}
+slash: \
+tab:	end

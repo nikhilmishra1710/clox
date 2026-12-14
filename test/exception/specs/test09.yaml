@@ -1,0 +1,18 @@
+id: EXCEPTION-009
+
+name: throw value types
+input:
+  type: file
+  file: throw_values.lox
+
+expected_stdout:
+  type: file
+  file: throw_values.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

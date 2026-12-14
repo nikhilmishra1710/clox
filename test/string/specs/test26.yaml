@@ -1,0 +1,18 @@
+id: STRING-026
+
+name: escaped quotes and escapes
+input:
+  type: file
+  file: quotes.lox
+
+expected_stdout:
+  type: file
+  file: quotes.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

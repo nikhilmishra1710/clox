@@ -1,0 +1,18 @@
+id: MODULE-007
+
+name: module class export
+input:
+  type: file
+  file: class_export.lox
+
+expected_stdout:
+  type: file
+  file: class_export.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

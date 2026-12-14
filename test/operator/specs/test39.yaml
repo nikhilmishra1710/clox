@@ -1,0 +1,18 @@
+id: OPERATOR-039
+
+name: bitwise non-number
+input:
+  type: file
+  file: bitwise_nonnum.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: bitwise_nonnum.err.expected
+
+expected_ec: 70
+
+timeout: 10

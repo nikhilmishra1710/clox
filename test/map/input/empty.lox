@@ -1,0 +1,10 @@
+var empty = {};
+
+print empty.len(); // expect: 0
+print empty.has("missing"); // expect: false
+print empty["missing"]; // expect: nil
+print empty.keys().len(); // expect: 0
+
+empty["key"] = 1;
+print empty.len(); // expect: 1
+print empty["key"]; // expect: 1

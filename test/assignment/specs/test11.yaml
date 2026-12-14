@@ -1,0 +1,18 @@
+id: ASSIGNMENT-011
+
+name: increment and decrement
+input:
+  type: file
+  file: increment.lox
+
+expected_stdout:
+  type: file
+  file: increment.out.expected
+
+expected_stderr:
+  type: inline
+  inline: 
+
+expected_ec: 0
+
+timeout: 10

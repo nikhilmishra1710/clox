@@ -1,6 +1,4 @@
-// Empty map not supported
-// var empty = {};
-// print empty.len(); // expect: 0
+// Empty maps are covered in empty.lox.
 
 // Single entry
 var single = {"a": 1};

@@ -1,0 +1,18 @@
+id: ASSIGNMENT-010
+
+name: compound assignment targets
+input:
+  type: file
+  file: compound.lox
+
+expected_stdout:
+  type: file
+  file: compound.out.expected
+
+expected_stderr:
+  type: inline
+  inline: 
+
+expected_ec: 0
+
+timeout: 10

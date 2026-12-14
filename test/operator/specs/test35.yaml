@@ -1,0 +1,18 @@
+id: OPERATOR-035
+
+name: modulo by zero
+input:
+  type: file
+  file: modulo_zero.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: modulo_zero.err.expected
+
+expected_ec: 70
+
+timeout: 10

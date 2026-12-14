@@ -1,0 +1,12 @@
+print "side effect loaded";
+
+var value = 42;
+
+fun get() {
+    return value;
+}
+
+fun inc() {
+    value = value + 1;
+    return value;
+}

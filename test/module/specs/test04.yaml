@@ -1,0 +1,18 @@
+id: MODULE-004
+
+name: module global isolation
+input:
+  type: file
+  file: isolation.lox
+
+expected_stdout:
+  type: file
+  file: isolation.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

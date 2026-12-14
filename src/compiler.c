@@ -9,6 +9,50 @@
 
 #define UINT8_COUNT UINT8_MAX + 1
 
+static ObjString* stringFromSource(const char* chars, int length) {
+    char* decoded = ALLOCATE(char, (size_t) length + 1);
+    int decodedLength = 0;
+
+    for (int i = 0; i < length; i++) {
+        char c = chars[i];
+        if (c != '\\' || i + 1 >= length) {
+            decoded[decodedLength++] = c;
+            continue;
+        }
+
+        char escaped = chars[++i];
+        switch (escaped) {
+        case 'n':
+            decoded[decodedLength++] = '\n';
+            break;
+        case 't':
+            decoded[decodedLength++] = '\t';
+            break;
+        case 'r':
+            decoded[decodedLength++] = '\r';
+            break;
+        case 'b':
+            decoded[decodedLength++] = '\b';
+            break;
+        case 'f':
+            decoded[decodedLength++] = '\f';
+            break;
+        case '\\':
+        case '"':
+        case '$':
+            decoded[decodedLength++] = escaped;
+            break;
+        default:
+            decoded[decodedLength++] = '\\';
+            decoded[decodedLength++] = escaped;
+            break;
+        }
+    }
+
+    decoded[decodedLength] = '\0';
+    return takeString(decoded, decodedLength);
+}
+
 #ifdef DEBUG_PRINT_CODE
 #include "include/debug.h"
 #endif
@@ -24,14 +68,18 @@ typedef enum {
     PREC_NONE,
     PREC_ASSIGNMENT, // =
     PREC_TERNARY,    // ?:
-    PREC_OR,         // or
-    PREC_AND,        // and
-    PREC_EQUALITY,   // == !=
-    PREC_COMPARISON, // < > <= >=
-    PREC_TERM,       // + -
-    PREC_FACTOR,     // * /
-    PREC_UNARY,      // ! -
-    PREC_CALL,       // . ()
+    PREC_OR,          // or
+    PREC_AND,         // and
+    PREC_BITWISE_OR,  // |
+    PREC_BITWISE_XOR, // ^
+    PREC_BITWISE_AND, // &
+    PREC_EQUALITY,    // == !=
+    PREC_COMPARISON,  // < > <= >=
+    PREC_SHIFT,       // << >>
+    PREC_TERM,        // + -
+    PREC_FACTOR,      // * / %
+    PREC_UNARY,       // ! - ~
+    PREC_CALL,        // . ()
     PREC_PRIMARY
 } Precedence;
 
@@ -671,7 +719,7 @@ static void or_(bool canAssign) {
 
 static void string(bool canAssign) {
     (void) canAssign;
-    emitConstant(OBJ_VAL(copyString(parser.previous.start + 1, parser.previous.length - 2)));
+    emitConstant(OBJ_VAL(stringFromSource(parser.previous.start + 1, parser.previous.length - 2)));
 }
 
 static void namedVariable(Token name, bool canAssign) {
@@ -886,11 +934,6 @@ static void subscript(bool canAssign) {
 
 static void map(bool canAssign) {
     (void) canAssign;
-    if (check(TOKEN_RIGHT_BRACE)) {
-        errorAt(&parser.previous, "Expect expression.");
-        advance();
-        return;
-    }
     int entryCount = 0;
     if (!check(TOKEN_RIGHT_BRACE)) {
         do {
@@ -916,7 +959,7 @@ static void interpolation(bool canAssign) {
     int count = 0;
     do {
         // Strip leading '"' or '}' (1 char) and trailing "${" (2 chars) => length - 3
-        emitConstant(OBJ_VAL(copyString(parser.previous.start + 1, parser.previous.length - 3)));
+        emitConstant(OBJ_VAL(stringFromSource(parser.previous.start + 1, parser.previous.length - 3)));
         if (count > 0) {
             emitByte(OP_ADD);
         }
@@ -929,7 +972,7 @@ static void interpolation(bool canAssign) {
 
     consume(TOKEN_STRING, "Expect end of string interpolation.");
     // Strip leading '}' (1 char) and trailing '"' (1 char) => length - 2
-    emitConstant(OBJ_VAL(copyString(parser.previous.start + 1, parser.previous.length - 2)));
+    emitConstant(OBJ_VAL(stringFromSource(parser.previous.start + 1, parser.previous.length - 2)));
     emitByte(OP_ADD);
 }
 
@@ -947,7 +990,7 @@ static void import_(bool canAssign) {
     consume(TOKEN_STRING, "Expect module file path string after 'import'.");
     // Strip the surrounding quotes: start + 1, length - 2
     uint8_t pathConstant =
-        makeConstant(OBJ_VAL(copyString(parser.previous.start + 1, parser.previous.length - 2)));
+        makeConstant(OBJ_VAL(stringFromSource(parser.previous.start + 1, parser.previous.length - 2)));
     emitBytes(OP_IMPORT, pathConstant);
 }
 
@@ -963,12 +1006,12 @@ ParseRule rules[] = {
     [TOKEN_MINUS] = {unary, binary, PREC_TERM},
     [TOKEN_PLUS] = {NULL, binary, PREC_TERM},
     [TOKEN_PERCENT] = {NULL, binary, PREC_FACTOR},
-    [TOKEN_AMPERSAND] = {NULL, binary, PREC_TERM},
-    [TOKEN_PIPE] = {NULL, binary, PREC_TERM},
-    [TOKEN_CARET] = {NULL, binary, PREC_TERM},
+    [TOKEN_AMPERSAND] = {NULL, binary, PREC_BITWISE_AND},
+    [TOKEN_PIPE] = {NULL, binary, PREC_BITWISE_OR},
+    [TOKEN_CARET] = {NULL, binary, PREC_BITWISE_XOR},
     [TOKEN_TILDE] = {unary, NULL, PREC_NONE},
-    [TOKEN_LESS_LESS] = {NULL, binary, PREC_TERM},
-    [TOKEN_GREATER_GREATER] = {NULL, binary, PREC_TERM},
+    [TOKEN_LESS_LESS] = {NULL, binary, PREC_SHIFT},
+    [TOKEN_GREATER_GREATER] = {NULL, binary, PREC_SHIFT},
     [TOKEN_SEMICOLON] = {NULL, NULL, PREC_NONE},
     [TOKEN_SLASH] = {NULL, binary, PREC_FACTOR},
     [TOKEN_STAR] = {NULL, binary, PREC_FACTOR},
@@ -1417,9 +1460,11 @@ static void synchronize(void) {
 
 static void importStatement(void) {
     consume(TOKEN_STRING, "Expect module file path string after 'import'.");
-    uint8_t pathConstant = identifierConstant(&parser.previous);
+    uint8_t pathConstant =
+        makeConstant(OBJ_VAL(stringFromSource(parser.previous.start + 1, parser.previous.length - 2)));
     consume(TOKEN_SEMICOLON, "Expect ';' after import.");
     emitBytes(OP_IMPORT, pathConstant);
+    emitByte(OP_POP);
 }
 
 static void statement(void) {

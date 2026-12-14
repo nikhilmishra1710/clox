@@ -1,0 +1,18 @@
+id: OPERATOR-038
+
+name: bitwise precedence
+input:
+  type: file
+  file: bitwise_precedence.lox
+
+expected_stdout:
+  type: file
+  file: bitwise_precedence.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

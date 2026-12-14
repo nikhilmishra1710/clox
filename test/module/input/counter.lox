@@ -1,0 +1,5 @@
+var lib = import "lib.lox";
+var counter = lib.makeCounter(10);
+
+print counter();
+print counter();

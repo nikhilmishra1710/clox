@@ -1,0 +1,18 @@
+id: EXCEPTION-002
+
+name: catch without binding
+input:
+  type: file
+  file: catch_no_binding.lox
+
+expected_stdout:
+  type: file
+  file: catch_no_binding.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

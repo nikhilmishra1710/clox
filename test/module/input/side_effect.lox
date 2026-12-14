@@ -1,0 +1,7 @@
+import "side_effect_module.lox";
+import "side_effect_module.lox";
+var m = import "side_effect_module.lox";
+
+print m.get();
+print m.inc();
+print m.get();

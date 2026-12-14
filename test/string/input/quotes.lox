@@ -1,0 +1,7 @@
+print "She said \"hello\".";
+print "\"start and end\"";
+var q = "\"inner\"";
+print "value: ${q}";
+print "literal: \${name}";
+print "slash: \\";
+print "tab:\tend";

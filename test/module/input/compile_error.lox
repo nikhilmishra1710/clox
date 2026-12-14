@@ -1,0 +1,1 @@
+var m = import "bad_module.lox";

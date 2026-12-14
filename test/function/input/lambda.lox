@@ -1,0 +1,23 @@
+var add = fun (a, b) {
+    return a + b;
+};
+
+print add(2, 3);
+
+print (fun (x) {
+    return x * 2;
+})(4);
+
+fun apply(f, value) {
+    return f(value);
+}
+
+print apply(fun (n) {
+    return n + 1;
+}, 9);
+
+var noArgs = fun () {
+    return "ok";
+};
+
+print noArgs();

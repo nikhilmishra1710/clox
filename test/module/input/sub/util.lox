@@ -1,0 +1,5 @@
+var lib = import "../lib.lox";
+
+fun twice(x) {
+    return lib.add(x, x);
+}

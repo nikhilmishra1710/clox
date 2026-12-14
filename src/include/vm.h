@@ -37,6 +37,7 @@ typedef struct {
     Table strings;
     Table modules;
     ObjModule* currentModule;
+    const char* scriptPath;
     ObjUpvalue* openUpvalues;
     size_t bytesAllocated;
     size_t nextGC;
@@ -53,7 +54,7 @@ typedef enum { INTERPRET_OK, INTERPRET_COMPILE_ERROR, INTERPRET_RUNTIME_ERROR } 
 void initVM(void);
 void freeVM(void);
 void runtimeError(const char* format, ...);
-InterpretResult interpret(const char* source);
+InterpretResult interpret(const char* source, const char* scriptPath);
 void push(Value value);
 Value pop(void);
 

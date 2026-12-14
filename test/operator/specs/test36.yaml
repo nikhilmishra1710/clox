@@ -1,0 +1,18 @@
+id: OPERATOR-036
+
+name: modulo non-number
+input:
+  type: file
+  file: modulo_nonnum.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: modulo_nonnum.err.expected
+
+expected_ec: 70
+
+timeout: 10

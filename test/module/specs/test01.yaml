@@ -1,0 +1,18 @@
+id: MODULE-001
+
+name: module exports
+input:
+  type: file
+  file: basic.lox
+
+expected_stdout:
+  type: file
+  file: basic.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

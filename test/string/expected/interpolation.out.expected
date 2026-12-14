@@ -2,8 +2,10 @@ x = 42
 1 + 2 = 3
 Hello, Alice!
 x=42, y=84, z=21
-Price: \100
+Price: ${100}
 Upper: 5
-ML:\nline1\nline2
+ML:
+line1
+line2
 nil: nil, false: false
 list: <object>, map: <object>

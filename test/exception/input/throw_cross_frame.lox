@@ -1,0 +1,13 @@
+fun first() {
+    second();
+}
+
+fun second() {
+    throw "deep";
+}
+
+try {
+    first();
+} catch (e) {
+    print e;
+}

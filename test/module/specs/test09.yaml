@@ -1,0 +1,18 @@
+id: MODULE-009
+
+name: module compile error
+input:
+  type: file
+  file: compile_error.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: compile_error.err.expected
+
+expected_ec: 65
+
+timeout: 10

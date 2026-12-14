@@ -1,0 +1,18 @@
+id: EXCEPTION-012
+
+name: missing throw value
+input:
+  type: file
+  file: missing_throw_value.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: missing_throw_value.err.expected
+
+expected_ec: 65
+
+timeout: 10

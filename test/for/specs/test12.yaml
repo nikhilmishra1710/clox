@@ -1,0 +1,18 @@
+id: FOR-012
+
+name: for break
+input:
+  type: file
+  file: break.lox
+
+expected_stdout:
+  type: file
+  file: break.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

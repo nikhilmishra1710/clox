@@ -1,0 +1,10 @@
+try {
+    try {
+        throw "first";
+    } catch (e) {
+        print "caught:" + e;
+        throw "second";
+    }
+} catch (e) {
+    print "outer:" + e;
+}

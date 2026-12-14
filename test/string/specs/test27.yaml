@@ -1,0 +1,18 @@
+id: STRING-027
+
+name: unterminated string after escaped quote
+input:
+  type: file
+  file: unterminated_escaped.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: unterminated_escaped.err.expected
+
+expected_ec: 65
+
+timeout: 10

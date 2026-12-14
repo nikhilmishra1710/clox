@@ -1,0 +1,18 @@
+id: EXCEPTION-007
+
+name: break and continue from try
+input:
+  type: file
+  file: loop_control.lox
+
+expected_stdout:
+  type: file
+  file: loop_control.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

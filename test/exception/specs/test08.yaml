@@ -1,0 +1,18 @@
+id: EXCEPTION-008
+
+name: throw across frames
+input:
+  type: file
+  file: throw_cross_frame.lox
+
+expected_stdout:
+  type: file
+  file: throw_cross_frame.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

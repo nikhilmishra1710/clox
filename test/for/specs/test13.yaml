@@ -1,0 +1,18 @@
+id: FOR-013
+
+name: for continue
+input:
+  type: file
+  file: continue.lox
+
+expected_stdout:
+  type: file
+  file: continue.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

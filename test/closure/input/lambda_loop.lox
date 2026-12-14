@@ -1,0 +1,12 @@
+var fns = [];
+
+for (var i = 0; i < 3; i = i + 1) {
+    var value = i;
+    fns.push(fun () {
+        return value;
+    });
+}
+
+print fns[0]();
+print fns[1]();
+print fns[2]();

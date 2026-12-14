@@ -1,0 +1,18 @@
+id: FUNCTION-015
+
+name: anonymous functions
+input:
+  type: file
+  file: lambda.lox
+
+expected_stdout:
+  type: file
+  file: lambda.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

@@ -1,0 +1,3 @@
+var util = import "sub/util.lox";
+
+print util.twice(4);

@@ -1,0 +1,18 @@
+fun fromTry() {
+    try {
+        return "try";
+    } catch (e) {
+        return "catch";
+    }
+}
+
+fun fromCatch() {
+    try {
+        throw "value";
+    } catch (e) {
+        return e;
+    }
+}
+
+print fromTry();
+print fromCatch();

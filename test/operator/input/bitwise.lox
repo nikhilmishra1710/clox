@@ -1,0 +1,7 @@
+print 6 & 3;   // expect: 2
+print 6 | 3;   // expect: 7
+print 6 ^ 3;   // expect: 5
+print 1 << 4;  // expect: 16
+print 32 >> 2; // expect: 8
+print ~0;      // expect: -1
+print ~5;      // expect: -6

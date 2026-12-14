@@ -1,0 +1,5 @@
+var f = fun (a) {
+    return a;
+};
+
+f();

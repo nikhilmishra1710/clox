@@ -15,7 +15,7 @@ static void repl(void) {
             break;
         }
 
-        interpret(line);
+        interpret(line, NULL);
         lineNo += 1;
     }
 #undef MAX_LENGTH
@@ -58,7 +58,7 @@ static char* readFile(const char* filePath) {
 
 static void runFile(const char* filePath) {
     char* source = readFile(filePath);
-    InterpretResult result = interpret(source);
+    InterpretResult result = interpret(source, filePath);
 
     if (result == INTERPRET_COMPILE_ERROR)
         exit(65);

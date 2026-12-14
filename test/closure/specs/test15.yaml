@@ -1,0 +1,18 @@
+id: CLOSURE-015
+
+name: anonymous function closure
+input:
+  type: file
+  file: lambda_closure.lox
+
+expected_stdout:
+  type: file
+  file: lambda_closure.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

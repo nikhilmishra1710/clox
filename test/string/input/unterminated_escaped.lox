@@ -1,0 +1,2 @@
+// The escaped quote does not close the string.
+print "unterminated \";

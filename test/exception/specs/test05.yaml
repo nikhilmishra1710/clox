@@ -1,0 +1,18 @@
+id: EXCEPTION-005
+
+name: rethrow
+input:
+  type: file
+  file: rethrow.lox
+
+expected_stdout:
+  type: file
+  file: rethrow.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

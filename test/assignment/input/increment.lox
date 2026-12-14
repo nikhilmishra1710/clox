@@ -1,0 +1,27 @@
+var a = 1;
+print a++;
+print a;
+print ++a;
+print a;
+print a--;
+print a;
+print --a;
+print a;
+
+var list = [10];
+print list[0]++;
+print list[0];
+print list[0]--;
+print list[0];
+
+class Box {
+    init() {
+        this.value = 1;
+    }
+}
+
+var box = Box();
+print box.value++;
+print box.value;
+print box.value--;
+print box.value;

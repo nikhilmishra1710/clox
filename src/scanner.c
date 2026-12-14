@@ -222,6 +222,15 @@ static Token number(void) {
 
 static Token string(void) {
     while (peek() != '"' && !isAtEnd()) {
+        if (peek() == '\\') {
+            advance();
+            if (isAtEnd())
+                break;
+            if (peek() == '\n')
+                scanner.line++;
+            advance();
+            continue;
+        }
         if (peek() == '\n')
             scanner.line++;
         if (peek() == '$' && peekNext() == '{') {

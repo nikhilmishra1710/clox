@@ -1,0 +1,13 @@
+fun fail() {
+    var local = "local";
+    fun closure() {
+        return local;
+    }
+    throw closure;
+}
+
+try {
+    fail();
+} catch (e) {
+    print e();
+}

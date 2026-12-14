@@ -7,49 +7,49 @@
 1. **Lists / Dynamic Arrays** (`var a = [1, 2, 3];`, indexing `a[0]`, `a[0] = x`, methods `push`/`pop`/`len` via `OBJ_LIST`, `OP_BUILD_LIST`, `OP_INDEX_GET/SET`)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/list/` folder
+   - [X] Add test cases in `test/list/` folder
 
 2. **Maps / Dictionaries** (Expose `table.c` as `{"key": value}` literals via `OBJ_MAP`, `OP_BUILD_MAP`, and `OP_INDEX_GET/SET`, plus `has`/`remove`/`keys`/`len` methods)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/map/` folder
+   - [X] Add test cases in `test/map/` folder
 
 3. **String Operations & Interpolation** (`s.length()`, `s[i]`, slicing `s[a:b]`, escape sequences `\n`/`\t`/`\"`, and `"x = ${x}"` string interpolation)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/string/` folder
+   - [X] Add test cases in `test/string/` folder
 
-4. **Loop & Switch Control Flow (`break` / `continue`)** (Jump patching in loop/switch compilers and `fallthrough`/break semantics in `switch`)
+4. **Loop Control Flow (`break` / `continue`)** (Jump patching in loop compilers)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/for/`, `test/while/`, and `test/switch/` folders
+   - [X] Add test cases in `test/for/`, `test/while/`, and `test/` folders
 
 5. **Compound Assignment & Increment/Decrement** (`+=`, `-=`, `*=`, `/=`, `++`, `--` as compiler sugar)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/assignment/` and `test/operator/` folders
+   - [X] Add test cases in `test/assignment/` and `test/operator/` folders
 
 6. **Modulo & Bitwise Operators** (`%`, `&`, `|`, `^`, `<<`, `>>`, `~` — one opcode and parse-rule row each)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/operator/` folder
+   - [X] Add test cases in `test/operator/` folder
 
 ### Medium Effort / High Expressiveness
 
 7. **Anonymous Functions / Lambdas** (`var f = fun (a, b) { return a + b; };` expression-level function compilation)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/function/` and `test/closure/` folders
+   - [X] Add test cases in `test/function/` and `test/closure/` folders
 
 8. **Exceptions (`try` / `catch` / `throw`)** (Exception handler stack per `CallFrame` and stack/upvalue unwinding in `vm.c`)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/exception/` folder
+   - [X] Add test cases in `test/exception/` folder
 
 9. **Module System (`import "foo.lox"`)** (Per-module isolated globals, module caching, and relative path resolution)
    - [X] Implementation
    - [X] Basic sanity
-   - [ ] Add test cases in `test/module/` folder
+   - [X] Add test cases in `test/module/` folder
 
 10. **Static Class Methods & Getters** (`class Math { static square(x) { ... } }` and parameterless property getters)
     - [ ] Implementation

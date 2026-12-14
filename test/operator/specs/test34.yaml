@@ -1,0 +1,18 @@
+id: OPERATOR-034
+
+name: modulo
+input:
+  type: file
+  file: modulo.lox
+
+expected_stdout:
+  type: file
+  file: modulo.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

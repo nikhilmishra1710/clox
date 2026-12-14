@@ -1,0 +1,18 @@
+id: MODULE-003
+
+name: statement import and side effects
+input:
+  type: file
+  file: side_effect.lox
+
+expected_stdout:
+  type: file
+  file: side_effect.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

@@ -1,0 +1,44 @@
+var a = 10;
+a += 5;
+print a;
+a -= 3;
+print a;
+a *= 2;
+print a;
+a /= 4;
+print a;
+
+{
+    var local = 1;
+    local += 2;
+    print local;
+    local *= 4;
+    print local;
+}
+
+fun makeAdder() {
+    var n = 5;
+    fun add() {
+        n += 2;
+        return n;
+    }
+    return add;
+}
+
+var add = makeAdder();
+print add();
+print add();
+
+class Box {
+    init() {
+        this.value = 1;
+    }
+}
+
+var box = Box();
+box.value += 4;
+print box.value;
+
+var list = [10];
+list[0] += 5;
+print list[0];

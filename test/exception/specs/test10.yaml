@@ -1,0 +1,18 @@
+id: EXCEPTION-010
+
+name: uncaught throw
+input:
+  type: file
+  file: uncaught.lox
+
+expected_stdout:
+  type: inline
+  file: 
+
+expected_stderr:
+  type: file
+  file: uncaught.err.expected
+
+expected_ec: 70
+
+timeout: 10

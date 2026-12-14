@@ -1,0 +1,4 @@
+var first = import "lib.lox";
+var second = import "lib.lox";
+
+print first == second;

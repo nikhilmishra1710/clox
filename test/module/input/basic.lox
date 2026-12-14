@@ -1,0 +1,4 @@
+var lib = import "lib.lox";
+
+print lib.version;
+print lib.add(2, 3);

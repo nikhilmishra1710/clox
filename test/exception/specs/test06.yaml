@@ -1,0 +1,18 @@
+id: EXCEPTION-006
+
+name: return from try and catch
+input:
+  type: file
+  file: return_try.lox
+
+expected_stdout:
+  type: file
+  file: return_try.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

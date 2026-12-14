@@ -1,0 +1,18 @@
+id: OPERATOR-037
+
+name: bitwise operators
+input:
+  type: file
+  file: bitwise.lox
+
+expected_stdout:
+  type: file
+  file: bitwise.out.expected
+
+expected_stderr:
+  type: inline
+  file: 
+
+expected_ec: 0
+
+timeout: 10

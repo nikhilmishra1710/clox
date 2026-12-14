@@ -1,8 +1,12 @@
-line1\nline2
-col1\tcol2\tcol3
-C:\\Users\\name
-before\rafter
-abc\bd
-page1\fpage2
-Line1\n\tIndented\nLine3
-Hello world\nGoodbye
+line1
+line2
+col1	col2	col3
+C:\Users\name
+beforeafter
+abcd
+page1page2
+Line1
+	Indented
+Line3
+Hello world
+Goodbye
